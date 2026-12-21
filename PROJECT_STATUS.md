@@ -57,6 +57,8 @@ Legend: ✅ Complete · 🔍 In review · 🚧 In progress · ⏸️ Awaiting ap
 
 **CV update (2026-11-05, owner request):** the 05 Nov 2026 resume replaces the 03 Nov file (`/Mohd_Shahrukh_Resume_05_Nov_2026.pdf`, 64 KB). The CV buttons open it in a new tab, and the accessible name says so. LinkedIn is now `linkedin.com/in/mohdshahrukh156`, as on the new resume. Site copy is unchanged; it still follows the 03 Nov resume.
 
+**Resume re-sync (2026-12-21, owner request):** the 21 Dec 2026 resume (`/Mohd_Shahrukh_FrontEnd_Developer_6Years_Experience_Resume.pdf`, 60 KB) is now the base for all career copy and replaces the 05 Nov file. Owner decisions: title "Frontend Engineer" (the AltInvest role stays Software Development Engineer); summary verbatim, including "Available to join immediately", and "Open to relocation" in the hero (supersedes D1/D13's no-availability rule); education is the B.Tech only and certifications the IBM certificate only, matching the resume (supersedes the 2026-11-05 three-entry education and D3). Experience: AltInvest opens with the resume's four key highlights, then its 11 bullets (15); BrandSystems 5 with the resume tagline; SOSUDATECH 4. Skills: the resume's 10 groups (49 skills). Meta title and description follow the new title.
+
 ## Phase 11.5 summary
 
 **Delivered** (7 commits on `phase/11.5-dark-redesign`):

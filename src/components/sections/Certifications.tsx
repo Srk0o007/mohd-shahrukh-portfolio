@@ -4,7 +4,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { certifications, getSectionHeading } from '@/content'
 
 /**
- * 05 — Certifications (FR-RES-04, D3, Phase 11.5): three cards with name and issuer;
+ * 05 — Certifications (FR-RES-04, Phase 11.5): one card per certification (the resume lists one) with name and issuer;
  * no invented dates or credential URLs.
  */
 export function Certifications() {

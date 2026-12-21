@@ -6,7 +6,7 @@ import { cv, experience, formatCopy, getSectionHeading, uiCopy } from '@/content
 
 /**
  * 03 — Experience (FR-RES-01/02/06, Phase 11.5): a timeline with a cyan gradient line and
- * glowing nodes; three roles newest first, highlights verbatim from the 03 Nov 2026 resume.
+ * glowing nodes; three roles newest first, highlights verbatim from the 21 Dec 2026 resume.
  * The CV download is repeated here as the in-content location (FR-RES-06).
  */
 export function Experience() {

@@ -34,7 +34,7 @@ This document defines **what content the site holds, its shape, and where each v
 | `ogImage` | Image | ✓ | 1200×630, built from existing assets. **Generated in Phase 11** (`app/opengraph-image.tsx`); Phase 06 emits the title, description, canonical URL and Open Graph/Twitter text only | Absolute URL when emitted |
 | `themeColor` | {light, dark} | ✓ | Phase 04 tokens | — |
 
-**Draft description:** "Mohd Shahrukh — Software Development Engineer | Frontend with 6+ years building fintech, proptech and enterprise web apps in React.js, Next.js and TypeScript." Every fact in it comes from [R]. The owner approves it in this PR.
+**Description (updated 2026-12-21):** "Mohd Shahrukh — Frontend Engineer with 6+ years building fintech and enterprise web apps in React.js, Next.js and TypeScript." Every fact in it comes from [R]. The owner approves it in this PR.
 
 ## 2. `Profile`
 
@@ -221,10 +221,10 @@ The old dead URLs are kept in [CONTENT_INVENTORY §12](../audit/CONTENT_INVENTOR
 
 | Field | Type | Req. | Value |
 |---|---|---|---|
-| `path` | Path | ✓ | `/Mohd_Shahrukh_Resume_05_Nov_2026.pdf` (05 Nov 2026 resume, from 2026-11-05) |
+| `path` | Path | ✓ | `/Mohd_Shahrukh_FrontEnd_Developer_6Years_Experience_Resume.pdf` (21 Dec 2026 resume, from 2026-12-21) |
 | `label` | string | ✓ | "Download CV" |
 | `format` | string | ✓ | "PDF" |
-| `sizeLabel` | string | ✓ | "64 KB" (the actual file size, recalculated whenever the file changes) |
+| `sizeLabel` | string | ✓ | "60 KB" (the actual file size, recalculated whenever the file changes) |
 | `updated` | YearMonth | ✓ | 2026-11 |
 
 Source: D7 (`C:\Users\saurabh bhatt\Downloads\Mohd_Shahrukh_Resume_03_nov_2026.pdf`).

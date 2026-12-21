@@ -39,18 +39,19 @@ describe('03 — Experience (FR-RES-01, D1)', () => {
     expect(container.textContent).not.toMatch(/\bPresent\b/)
   })
 
-  it('contains every highlight word for word (11 / 4 / 2)', () => {
+  it('contains every highlight word for word (15 / 5 / 4)', () => {
     render(<Experience />)
     const items = screen.getAllByRole('listitem', { hidden: true })
     const all = experience.flatMap((role) => role.highlights)
-    expect(all).toHaveLength(17)
+    expect(all).toHaveLength(24)
     for (const highlight of all) expect(items.some((li) => li.textContent === highlight)).toBe(true)
   })
 
   it('offers disclosure only for the role with more than four highlights', () => {
     render(<Experience />)
     expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual([
-      'Show all 11 highlights',
+      'Show all 15 highlights',
+      'Show all 5 highlights',
     ])
   })
 
@@ -61,6 +62,7 @@ describe('03 — Experience (FR-RES-01, D1)', () => {
       'Web Developer',
       'UI/UX Developer',
       "India's SEBI-regulated SM REIT investment platform",
+      'Marketing resource management platform for campaigns, digital assets and approvals',
     ]) {
       expect(screen.getByText(text)).toBeInTheDocument()
     }
@@ -70,7 +72,7 @@ describe('03 — Experience (FR-RES-01, D1)', () => {
     render(<Experience />)
     const region = screen.getByRole('region', { name: 'My Experience' })
     expect(
-      within(region).getByRole('link', { name: 'Download CV (PDF, 64 KB, opens in new tab)' }),
-    ).toHaveAttribute('href', '/Mohd_Shahrukh_Resume_05_Nov_2026.pdf')
+      within(region).getByRole('link', { name: 'Download CV (PDF, 60 KB, opens in new tab)' }),
+    ).toHaveAttribute('href', '/Mohd_Shahrukh_FrontEnd_Developer_6Years_Experience_Resume.pdf')
   })
 })

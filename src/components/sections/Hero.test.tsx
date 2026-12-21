@@ -12,8 +12,10 @@ describe('Hero (FR-HERO-01/02, D12, D14)', () => {
   it('shows the eyebrow, static title and location line', () => {
     render(<Hero />)
     expect(screen.getByText('Portfolio')).toBeInTheDocument()
-    expect(screen.getByText('Software Development Engineer | Frontend')).toBeInTheDocument()
-    expect(screen.getByText('Based in Bangalore, Karnataka, India.')).toBeInTheDocument()
+    expect(screen.getByText('Frontend Engineer')).toBeInTheDocument()
+    expect(
+      screen.getByText('Based in Bangalore, Karnataka, India. Open to relocation.'),
+    ).toBeInTheDocument()
   })
 
   it('links the calls to action to the projects and contact sections', () => {

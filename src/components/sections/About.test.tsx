@@ -22,7 +22,7 @@ describe('01 — About (FR-ABT-01)', () => {
     const values = screen.getAllByRole('definition').map((d) => d.textContent)
     expect(terms).toEqual(['Role', 'Based in', 'Experience'])
     expect(values).toEqual([
-      'Software Development Engineer | Frontend',
+      'Frontend Engineer',
       'Bangalore, Karnataka, India',
       '6+ Years of Experience',
     ])

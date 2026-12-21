@@ -2,7 +2,7 @@ import { expect, test, WEBKIT_TAB_SKIPS_LINKS, type ConsoleMessage } from '../fi
 
 /** Phase 06 foundation checks: rendering, dark-only theme, fonts, metadata, headers, no-JS. */
 
-const CV_PATH = '/Mohd_Shahrukh_Resume_05_Nov_2026.pdf'
+const CV_PATH = '/Mohd_Shahrukh_FrontEnd_Developer_6Years_Experience_Resume.pdf'
 
 test.describe('home page', () => {
   test('renders statically with the pre-paint flags and no console errors', async ({ page }) => {
@@ -72,11 +72,11 @@ test('fonts are served only from this origin, never Google (NFR-PERF-07)', async
   }
 })
 
-test('CV is served as the 05 Nov 2026 PDF (FR-RES-06, D7)', async ({ request }) => {
+test('CV is served as the 21 Dec 2026 PDF (FR-RES-06, D7)', async ({ request }) => {
   const response = await request.get(CV_PATH)
   expect(response.status()).toBe(200)
   expect(response.headers()['content-type']).toContain('application/pdf')
-  expect((await response.body()).byteLength).toBe(64319)
+  expect((await response.body()).byteLength).toBe(61391)
 })
 
 test('unknown URLs return a branded, noindex 404 (FR-ERR-01, NFR-SEO-09)', async ({ page }) => {
@@ -98,7 +98,7 @@ test.describe('metadata foundations (ARCHITECTURE §11)', () => {
     )
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
       'content',
-      'Mohd Shahrukh | Software Development Engineer – Frontend',
+      'Mohd Shahrukh | Frontend Engineer – React.js, Next.js, TypeScript',
     )
     // Phase 11: large social card with the build-time preview image.
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
@@ -121,7 +121,7 @@ test.describe('metadata foundations (ARCHITECTURE §11)', () => {
     await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630')
     await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
       'content',
-      'Mohd Shahrukh — Software Development Engineer | Frontend',
+      'Mohd Shahrukh — Frontend Engineer',
     )
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
       'content',
@@ -140,7 +140,7 @@ test.describe('metadata foundations (ARCHITECTURE §11)', () => {
     const json = await page.locator('script[type="application/ld+json"]').textContent()
     const data = JSON.parse(json ?? '{}') as { '@graph': { '@type': string }[] }
     expect(data['@graph'].map((node) => node['@type'])).toEqual(['WebSite', 'Person'])
-    expect(json).toContain('"jobTitle":"Software Development Engineer | Frontend"')
+    expect(json).toContain('"jobTitle":"Frontend Engineer"')
     expect(json).toContain('https://github.com/Srk0o007')
     expect(json).not.toMatch(/telephone|email|mailto|9760787661|khan\.shahrukh156/i)
   })

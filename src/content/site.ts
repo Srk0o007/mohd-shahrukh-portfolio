@@ -1,11 +1,11 @@
 import { siteConfig } from '@/config/site'
 import type { CvDocument, NavItem, SectionHeading, SectionId, SiteMeta } from './types'
 
-/** CONTENT_SCHEMA §1 — title from the live site [S]; description built only from [R] facts. */
+/** CONTENT_SCHEMA §1 — title and description built only from [R] facts (21 Dec 2026 resume). */
 export const siteMeta = {
-  title: 'Mohd Shahrukh | Software Development Engineer – Frontend',
+  title: 'Mohd Shahrukh | Frontend Engineer – React.js, Next.js, TypeScript',
   description:
-    'Mohd Shahrukh — Software Development Engineer | Frontend with 6+ years building fintech, proptech and enterprise web apps in React.js, Next.js and TypeScript.',
+    'Mohd Shahrukh — Frontend Engineer with 6+ years building fintech and enterprise web apps in React.js, Next.js and TypeScript.',
   canonicalUrl: 'https://mohdshahrukh.in/',
   locale: 'en',
 } as const satisfies SiteMeta
@@ -41,13 +41,13 @@ export function getSectionHeading(id: SectionId): SectionHeading {
   return heading
 }
 
-/** CONTENT_SCHEMA §11 — D7 (05 Nov 2026 resume, 64,319 bytes). */
+/** CONTENT_SCHEMA §11 — D7 (21 Dec 2026 resume, 61,391 bytes). */
 export const cv = {
   path: siteConfig.cvPath,
   label: 'Download CV',
   format: 'PDF',
-  sizeLabel: '64 KB',
-  updated: '2026-11',
+  sizeLabel: '60 KB',
+  updated: '2026-12',
 } as const satisfies CvDocument
 
 /** Hero calls to action [S]. */

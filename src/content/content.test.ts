@@ -89,13 +89,13 @@ describe('I-4 experience order', () => {
     expect([...starts].sort((a, b) => b - a)).toEqual(starts)
   })
 
-  it('matches the verified employment dates (D1, resume of 03 Nov 2026)', () => {
+  it('matches the verified employment dates (D1, resume of 21 Dec 2026)', () => {
     expect(experience.map((r) => [r.id, r.start, r.end])).toEqual([
       ['altinvest', '2024-05', '2026-10'],
       ['brandsystems', '2021-12', '2024-04'],
       ['sosudatech', '2020-09', '2021-11'],
     ])
-    expect(experience.map((r) => r.highlights.length)).toEqual([11, 4, 2])
+    expect(experience.map((r) => r.highlights.length)).toEqual([15, 5, 4])
   })
 })
 
@@ -160,29 +160,23 @@ describe('I-9 owner decisions are respected', () => {
   })
 
   it('has no Twitter/X link and no second phone number (D4)', () => {
-    // The 05 Nov 2026 resume's LinkedIn slug (`mohdshahrukh156`) is allowed; a bare handle is not.
+    // The resume's LinkedIn slug (`mohdshahrukh156`) is allowed; a bare handle is not.
     expect(all).not.toMatch(/twitter\.com|x\.com|(?<!linkedin\.com\/in\/mohd)shahrukh156\b(?!@)/i)
     expect(all).not.toContain('9458156004')
   })
 
-  it('has three education entries (owner decision 2026-11-05), three certifications (D3), grouped skills (D5)', () => {
+  it('has the resume education and certification only (owner decision 2026-12-21), grouped skills (D5)', () => {
     expect(education.map((e) => [e.degree, e.from, e.to])).toEqual([
-      ['Bachelor in Electronics & Communication Engineering', 2016, 2019],
-      ['Diploma in Electronics Engineering', 2012, 2015],
-      ['Intermediate', 2010, 2012],
+      ['B.Tech, Electronics & Communication Engineering', 2016, 2019],
     ])
     for (const entry of education) expect(entry.from).toBeLessThan(entry.to)
-    expect(certifications.map((c) => c.name)).toEqual([
-      'IBM Full Stack Software Developer',
-      'JavaScript: The Complete Guide',
-      'React — The Complete Guide (incl. Next.js, Redux)',
-    ])
-    expect(skillGroups).toHaveLength(9)
+    expect(certifications.map((c) => c.name)).toEqual(['IBM Full Stack Software Developer'])
+    expect(skillGroups).toHaveLength(10)
     expect(all).not.toMatch(/\d+%/)
   })
 
-  it('uses the static title (D12), Bangalore spelling (D14) and 6+ years', () => {
-    expect(profile.title).toBe('Software Development Engineer | Frontend')
+  it('uses the resume title (owner decision 2026-12-21), Bangalore spelling (D14) and 6+ years', () => {
+    expect(profile.title).toBe('Frontend Engineer')
     expect(all).not.toMatch(/Bengaluru/)
     expect(profile.yearsOfExperience).toBe('6+')
     expect(all).not.toMatch(/UI\/UX Designer/)

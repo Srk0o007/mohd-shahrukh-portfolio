@@ -17,7 +17,7 @@ const props: MobileMenuProps = {
       <CvLink
         href="/cv.pdf"
         label="Download CV"
-        accessibleSuffix="(PDF, 64 KB, opens in new tab)"
+        accessibleSuffix="(PDF, 60 KB, opens in new tab)"
       />
       <SocialLinks
         links={[
@@ -134,7 +134,7 @@ describe('MobileMenu (FR-NAV-02)', () => {
     renderWithPage()
     await userEvent.click(openButton())
     expect(
-      screen.getByRole('link', { name: 'Download CV (PDF, 64 KB, opens in new tab)' }),
+      screen.getByRole('link', { name: 'Download CV (PDF, 60 KB, opens in new tab)' }),
     ).toHaveAttribute('href', '/cv.pdf')
     expect(screen.getByRole('link', { name: 'GitHub (opens in new tab)' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Email' })).toHaveAttribute(
