@@ -123,17 +123,18 @@ Source: `[R]`, D1. Display format: `MMM YYYY – MMM YYYY` (e.g. "May 2024 – O
 
 | # | label | skills | context |
 |---|---|---|---|
-| 1 | Frontend | React.js, Next.js, JavaScript (ES6+), TypeScript, HTML5, CSS3, SCSS/SASS, Tailwind CSS, Bootstrap 5, responsive UI | — |
-| 2 | State & APIs | Redux Toolkit, React Query (TanStack Query), REST APIs, async request handling | — |
-| 3 | Testing | Jest, React Testing Library, Playwright | unit, component, UI/API integration and end-to-end testing |
-| 4 | Architecture | Reusable React components, component libraries, design systems, frontend architecture, code reviews | — |
-| 5 | Performance & Accessibility | Lighthouse, Core Web Vitals, API request optimization, image optimization, WCAG 2.1 AA, ARIA, keyboard navigation, screen-reader support | — |
-| 6 | Frontend Security | SSO, token lifecycle handling, session management, secure redirects | — |
-| 7 | Cloud & Delivery | AWS S3, CloudFront, Docker, Vite, Git, GitHub/GitLab/Bitbucket, CI/CD collaboration, frontend release coordination, Agile/Scrum | — |
-| 8 | AI-Assisted Development | Claude Code, Codex | feature development, test-case writing, PR and code reviews |
-| 9 | Design | Figma, Balsamiq, wireframing, prototyping, usability feedback | — |
+| 1 | Languages | JavaScript (ES6+), TypeScript, HTML5, CSS3 | — |
+| 2 | React & State Management | React.js (hooks, custom hooks, Context API), Next.js (App Router, SSR, SSG), Redux Toolkit (client state), React Query / TanStack Query (server state, caching, mutations) | — |
+| 3 | Architecture | Component libraries, design systems, layered architecture (models, services, views) | — |
+| 4 | API Integration | REST APIs, async request handling, request deduplication, parallel API calls, race-condition fixes | — |
+| 5 | Security | SSO, token lifecycle, session management, secure redirects | — |
+| 6 | Testing | Jest, React Testing Library, Vitest, Playwright with TypeScript | Playwright: E2E, API, auth-flow tests, codegen |
+| 7 | Performance & Accessibility | Lighthouse, Core Web Vitals, image compression, WCAG 2.1 AA, ARIA, keyboard navigation, screen-reader support | — |
+| 8 | Styling & UI | CSS Modules, SCSS/SASS, Tailwind CSS, Bootstrap 5, shadcn/ui, Material UI, Radix UI | — |
+| 9 | Build & Tools | Git, GitHub/GitLab/Bitbucket, Vite, npm, CI/CD pipelines, Docker, AWS S3, CloudFront, Figma | — |
+| 10 | AI-Assisted Development | Claude Code, Codex | feature development, test writing and code reviews |
 
-Source: `[R]`, D5. There is **no** proficiency or percentage field.
+Source: `[R]` (21 Dec 2026 resume, Technical Skills), D5. There is **no** proficiency or percentage field.
 
 ## 8. `Certification[]`
 
