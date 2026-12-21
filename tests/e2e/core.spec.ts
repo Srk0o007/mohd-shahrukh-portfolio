@@ -3,8 +3,8 @@ import { expect, test, type Page } from '../fixtures'
 
 /** Phase 07 — core portfolio: shell, navigation, sections, CV, no-JS, layout. */
 
-const CV_NAME = 'Download CV (PDF, 64 KB, opens in new tab)'
-const CV_PATH = '/Mohd_Shahrukh_Resume_05_Nov_2026.pdf'
+const CV_NAME = 'Download CV (PDF, 60 KB, opens in new tab)'
+const CV_PATH = '/Mohd_Shahrukh_FrontEnd_Developer_6Years_Experience_Resume.pdf'
 
 /*
  * Phase 07 allowed #projects, #testimonials (Phase 08) and #contact (Phase 09) to be missing
@@ -215,23 +215,23 @@ test.describe('navigation from the 404 page goes to home-page sections', () => {
 })
 
 test.describe('experience content and disclosure (FR-RES-01/02)', () => {
-  test('all 17 highlights exist; only the AltInvest role collapses to four', async ({ page }) => {
+  test('all 24 highlights exist; roles with more than four collapse to four', async ({ page }) => {
     await page.goto('/')
     const section = page.locator('section#experience')
-    await expect(section.locator('article li')).toHaveCount(17)
+    await expect(section.locator('article li')).toHaveCount(24)
     const roles = section.locator('article')
     await expect(roles.nth(0).locator('li:visible')).toHaveCount(4)
     await expect(roles.nth(1).locator('li:visible')).toHaveCount(4)
-    await expect(roles.nth(2).locator('li:visible')).toHaveCount(2)
+    await expect(roles.nth(2).locator('li:visible')).toHaveCount(4)
     // Locate by role only: the accessible name changes when the list expands.
-    const button = section.getByRole('button')
-    await expect(button).toHaveCount(1)
-    await expect(button).toHaveAccessibleName('Show all 11 highlights')
+    await expect(section.getByRole('button')).toHaveCount(2)
+    const button = roles.nth(0).getByRole('button')
+    await expect(button).toHaveAccessibleName('Show all 15 highlights')
     await expect(button).toHaveAttribute('aria-expanded', 'false')
     // Keyboard activation: Safari/WebKit does not focus buttons on mouse click by design.
     await button.focus()
     await page.keyboard.press('Enter')
-    await expect(roles.nth(0).locator('li:visible')).toHaveCount(11)
+    await expect(roles.nth(0).locator('li:visible')).toHaveCount(15)
     await expect(button).toHaveAttribute('aria-expanded', 'true')
     await expect(button).toHaveAccessibleName('Show fewer highlights')
     await expect(button).toBeFocused()
@@ -262,7 +262,7 @@ test.describe('without JavaScript (NFR-BRW-03)', () => {
     await expect(nav.getByRole('link')).toHaveCount(7)
     await expect(menuButton(page)).toBeHidden()
     await expect(page.locator('header').getByRole('link', { name: CV_NAME })).toBeVisible()
-    await expect(page.locator('section#experience article li:visible')).toHaveCount(17)
+    await expect(page.locator('section#experience article li:visible')).toHaveCount(24)
     await expect(page.locator('section#experience').getByRole('button')).toHaveCount(0)
   })
 })

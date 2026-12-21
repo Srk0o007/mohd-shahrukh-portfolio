@@ -71,7 +71,13 @@ test('the education journey fills as it scrolls through the viewport', async ({ 
   const progress = () => journey.evaluate((el) => Number(el.style.getPropertyValue('--progress')))
   expect(await progress()).toBe(0)
   // Half-way: the journey's top has passed 60 % of the viewport, its bottom has not.
-  await journey.evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }))
+  await journey.evaluate((el) => {
+    const box = el.getBoundingClientRect()
+    window.scrollBy({
+      top: box.top + box.height / 2 - window.innerHeight * 0.6,
+      behavior: 'instant',
+    })
+  })
   await expect.poll(progress).toBeGreaterThan(0)
   expect(await progress()).toBeLessThan(1)
   // Full once its bottom reaches 60 % of the viewport.
@@ -82,7 +88,7 @@ test('the education journey fills as it scrolls through the viewport', async ({ 
     }),
   )
   await expect.poll(progress).toBe(1)
-  await expect(journey.locator('li[data-lit]')).toHaveCount(3)
+  await expect(journey.locator('li[data-lit]')).toHaveCount(1)
 })
 
 test.describe('reduced motion', () => {
@@ -100,7 +106,7 @@ test.describe('reduced motion', () => {
     expect(moved).toBe(0)
     const journey = page.locator('[data-journey]')
     await journey.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
-    await expect(journey.locator('li[data-lit]')).toHaveCount(3)
+    await expect(journey.locator('li[data-lit]')).toHaveCount(1)
   })
 })
 
@@ -110,7 +116,7 @@ test.describe('skills tabs (ARIA tabs pattern)', () => {
     const tablist = page.getByRole('tablist')
     const tabs = tablist.getByRole('tab')
     const count = await tabs.count()
-    expect(count).toBe(9)
+    expect(count).toBe(10)
     const selected = () => tablist.locator('[aria-selected="true"]')
 
     await tabs.first().focus()
@@ -140,6 +146,6 @@ test.describe('skills tabs without JavaScript', () => {
   test('every panel shows and the tab list is hidden', async ({ page }) => {
     await page.goto('/')
     await expect(page.getByRole('tablist')).toBeHidden()
-    await expect(page.locator('[role="tabpanel"]:visible')).toHaveCount(9)
+    await expect(page.locator('[role="tabpanel"]:visible')).toHaveCount(10)
   })
 })

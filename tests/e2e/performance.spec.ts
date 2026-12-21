@@ -35,7 +35,7 @@ test.describe('layout stability (CLS, NFR-PERF-02)', () => {
     await page.route('**/_next/static/chunks/*.js', (route) => route.abort()) // never hydrate
     await page.goto('/')
     const items = page.locator('section#experience article').first().locator('li')
-    await expect(items).toHaveCount(11)
+    await expect(items).toHaveCount(15)
     await expect(items.and(page.locator(':visible'))).toHaveCount(4)
   })
 })

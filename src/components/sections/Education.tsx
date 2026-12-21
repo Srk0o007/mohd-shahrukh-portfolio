@@ -10,7 +10,7 @@ import { cn } from '@/lib/cn'
  * by the motion module) and each milestone node lights up as the fill reaches it (`data-lit`).
  * Cards alternate left and right; below 960 px a single column with the line on the left.
  * Without JavaScript, or under reduced motion, the line is drawn in full and every node is lit.
- * Three entries verbatim from the live site (owner decision 2026-11-05).
+ * B.Tech only, as on the 21 Dec 2026 resume (owner decision 2026-12-21).
  */
 export function Education() {
   const heading = getSectionHeading('education')

@@ -34,7 +34,7 @@ This document defines **what content the site holds, its shape, and where each v
 | `ogImage` | Image | ✓ | 1200×630, built from existing assets. **Generated in Phase 11** (`app/opengraph-image.tsx`); Phase 06 emits the title, description, canonical URL and Open Graph/Twitter text only | Absolute URL when emitted |
 | `themeColor` | {light, dark} | ✓ | Phase 04 tokens | — |
 
-**Draft description:** "Mohd Shahrukh — Software Development Engineer | Frontend with 6+ years building fintech, proptech and enterprise web apps in React.js, Next.js and TypeScript." Every fact in it comes from [R]. The owner approves it in this PR.
+**Description (updated 2026-12-21):** "Mohd Shahrukh — Frontend Engineer with 6+ years building fintech and enterprise web apps in React.js, Next.js and TypeScript." Every fact in it comes from [R]. The owner approves it in this PR.
 
 ## 2. `Profile`
 
@@ -124,17 +124,17 @@ Source: `[R]`, D1. Display format: `MMM YYYY – MMM YYYY` (e.g. "May 2024 – O
 | # | label | skills | context |
 |---|---|---|---|
 | 1 | Languages | JavaScript (ES6+), TypeScript, HTML5, CSS3 | — |
-| 2 | Frameworks & Libraries | React.js, Next.js | — |
-| 3 | Styling & UI | SCSS/SASS, Tailwind CSS, Bootstrap 5, shadcn/ui, Material UI | — |
-| 4 | State Management | Redux Toolkit, React Query (TanStack Query) | Redux Toolkit for client state; React Query for server state, caching and mutations |
-| 5 | API Integration | REST APIs, async request handling, request deduplication, parallel API calls | — |
-| 6 | Testing | Jest, React Testing Library, Playwright | unit, component, UI/API integration and end-to-end tests |
-| 7 | Architecture & Security | Reusable React components, component libraries, design systems, modular architecture, code reviews, SSO, token lifecycle, session management, secure redirects | — |
-| 8 | Performance & Accessibility | Lighthouse, Core Web Vitals, API request optimisation, image optimisation, WCAG 2.1 AA, ARIA, keyboard navigation, screen-reader support | — |
-| 9 | AI-Assisted Development | Claude Code, Codex | feature development, test writing, PR and code reviews |
-| 10 | Tools | AWS S3, CloudFront, Docker, Vite, Git, GitHub/GitLab/Bitbucket, CI/CD pipelines, Figma, Balsamiq | — |
+| 2 | React & State Management | React.js (hooks, custom hooks, Context API), Next.js (App Router, SSR, SSG), Redux Toolkit (client state), React Query / TanStack Query (server state, caching, mutations) | — |
+| 3 | Architecture | Component libraries, design systems, layered architecture (models, services, views) | — |
+| 4 | API Integration | REST APIs, async request handling, request deduplication, parallel API calls, race-condition fixes | — |
+| 5 | Security | SSO, token lifecycle, session management, secure redirects | — |
+| 6 | Testing | Jest, React Testing Library, Vitest, Playwright with TypeScript | Playwright: E2E, API, auth-flow tests, codegen |
+| 7 | Performance & Accessibility | Lighthouse, Core Web Vitals, image compression, WCAG 2.1 AA, ARIA, keyboard navigation, screen-reader support | — |
+| 8 | Styling & UI | CSS Modules, SCSS/SASS, Tailwind CSS, Bootstrap 5, shadcn/ui, Material UI, Radix UI | — |
+| 9 | Build & Tools | Git, GitHub/GitLab/Bitbucket, Vite, npm, CI/CD pipelines, Docker, AWS S3, CloudFront, Figma | — |
+| 10 | AI-Assisted Development | Claude Code, Codex | feature development, test writing and code reviews |
 
-Source: `[R]` (05 Nov 2026 resume Key Skills), D5. There is **no** proficiency or percentage field.
+Source: `[R]` (21 Dec 2026 resume, Technical Skills), D5. There is **no** proficiency or percentage field.
 
 ## 8. `Certification[]`
 
@@ -222,10 +222,10 @@ The old dead URLs are kept in [CONTENT_INVENTORY §12](../audit/CONTENT_INVENTOR
 
 | Field | Type | Req. | Value |
 |---|---|---|---|
-| `path` | Path | ✓ | `/Mohd_Shahrukh_Resume_05_Nov_2026.pdf` (05 Nov 2026 resume, from 2026-11-05) |
+| `path` | Path | ✓ | `/Mohd_Shahrukh_FrontEnd_Developer_6Years_Experience_Resume.pdf` (21 Dec 2026 resume, from 2026-12-21) |
 | `label` | string | ✓ | "Download CV" |
 | `format` | string | ✓ | "PDF" |
-| `sizeLabel` | string | ✓ | "64 KB" (the actual file size, recalculated whenever the file changes) |
+| `sizeLabel` | string | ✓ | "60 KB" (the actual file size, recalculated whenever the file changes) |
 | `updated` | YearMonth | ✓ | 2026-11 |
 
 Source: D7 (`C:\Users\saurabh bhatt\Downloads\Mohd_Shahrukh_Resume_03_nov_2026.pdf`).

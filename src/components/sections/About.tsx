@@ -7,7 +7,7 @@ import { getSectionHeading, profile, socialLinks, uiCopy } from '@/content'
 /**
  * 01 — About (FR-ABT-01, COMPONENT_VISUAL_SPEC §10, Phase 11.5): the summary and the GitHub /
  * LinkedIn text links on the left, a facts card (Role / Based in / Experience) on the right.
- * Summary verbatim from the 03 Nov 2026 resume; no availability statement (D1, D13).
+ * Summary verbatim from the 21 Dec 2026 resume, availability included (owner decision 2026-12-21).
  */
 export function About() {
   const heading = getSectionHeading('about')
