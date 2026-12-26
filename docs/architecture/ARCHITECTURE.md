@@ -130,7 +130,7 @@ There are no other pages, no Server Actions and no `proxy.ts`. The only route ha
     SiteHeader ─ Wordmark · Nav (server) · ThemeToggle* · CV link · MobileMenu*
     <main id="main">                                         ← app/page.tsx
       Hero · About · Services · Experience(*) · Skills
-      Certifications · Education · Projects(*) · HireCta · Testimonials · Contact(*)
+      Projects(*) · Certifications · HireCta · Testimonials · Contact(*)
     </main>
     BackToTop* · ActiveSectionObserver*                      ← home page only
     SiteFooter

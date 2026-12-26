@@ -87,7 +87,7 @@ All three were mocked on a private design canvas owned by the site owner. Each h
 | ID | Decision | Rationale / requirement |
 |---|---|---|
 | DS-01 | Direction A is the foundation, with the borrowings in §1 | Owner selection |
-| DS-02 | Sections are numbered in page order: 01 About · 02 Services · 03 Experience · 04 Skills · 05 Certifications · 06 Education · 07 Projects · 08 Testimonials · 09 Contact. Numbers appear in section eyebrows and the mobile menu; the desktop inline nav stays unnumbered. | Borrowed from C; PRD §7 order (the canvas mock used provisional numbers) |
+| DS-02 | Sections are numbered in page order: 01 About · 02 Services · 03 Experience · 04 Skills · 05 Projects · 06 Certifications · 07 Testimonials · 08 Contact. Numbers appear in section eyebrows and the mobile menu; the desktop inline nav stays unnumbered. | Borrowed from C; PRD §7 order (the canvas mock used provisional numbers) |
 | DS-03 | Inline desktop nav from **1280 px**; a menu button below 1280 px | Seven links plus the toggle and CV button need about 1000 px of width (FR-NAV-02) |
 | DS-04 | Fraunces (roman, variable `opsz` + `wght`) and Inter (variable). **No italic files** | NFR-PERF-07 font budget (2 files) |
 | DS-05 | Brand yellow is used only as a background (with ink text) or as text/lines on dark surfaces; **never as text on light surfaces** (1.35:1) | FR-THM-03 |

@@ -60,11 +60,11 @@ Fluid values interpolate linearly between a **360 px** and a **1440 px** viewpor
 | Services | `label` "02 — Services" | `h2` | `h3` titles + `body` |
 | Experience | `label` "03 — Experience" | `h2` "My Experience" | Dates in `ui` (tabular); `h3-lg` company; `body` highlights |
 | Skills | `label` "04 — Skills" | `h2` "My Skills" | Group label `label`; skills `body` |
-| Certifications / Education | `label` "05 —" / "06 —" | `h2` | Name `h3`; issuer `small` muted |
-| Projects | `label` "07 — Projects" | `h2` | Meta `label`; title `h3`; subtitle `body` muted; notes `small` |
+| Certifications | `label` "06 —" | `h2` | Name `h3`; issuer `small` muted |
+| Projects | `label` "05 — Projects" | `h2` | Meta `label`; title `h3`; subtitle `body` muted; notes `small` |
 | CTA band | — | `h2` "Interested in working with me?" | — |
-| Testimonials | `label` "08 — Testimonials" | `h2` | `quote`; name `ui` 600; role `small` muted |
-| Contact | `label` "09 — Contact" | `display-2` "Let's get in touch" | `lead` intro; form `body` |
+| Testimonials | `label` "07 — Testimonials" | `h2` | `quote`; name `ui` 600; role `small` muted |
+| Contact | `label` "08 — Contact" | `display-2` "Let's get in touch" | `lead` intro; form `body` |
 
 ## 5. Text details
 

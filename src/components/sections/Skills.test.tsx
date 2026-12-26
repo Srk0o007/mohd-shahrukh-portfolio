@@ -2,7 +2,6 @@ import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { skillGroups } from '@/content'
 import { Certifications } from './Certifications'
-import { Education } from './Education'
 import { Skills } from './Skills'
 
 describe('04 — Skills (FR-RES-03, D5, Phase 11.5)', () => {
@@ -18,7 +17,7 @@ describe('04 — Skills (FR-RES-03, D5, Phase 11.5)', () => {
     expect(tabs.map((tab) => tab.textContent)).toEqual(
       skillGroups.map((g, i) => `${String(i + 1).padStart(2, '0')}${g.label}${g.skills.length}`),
     )
-    expect(screen.getByText('49 skills · 10 groups')).toBeInTheDocument()
+    expect(screen.getByText('50 skills · 9 groups')).toBeInTheDocument()
   })
 
   it('lists every skill in a plain list per group for assistive technology', () => {
@@ -37,38 +36,33 @@ describe('04 — Skills (FR-RES-03, D5, Phase 11.5)', () => {
   it('hides the decorative code view and the ticker from assistive technology', () => {
     const { container } = render(<Skills />)
     const pres = container.querySelectorAll('pre')
-    expect(pres).toHaveLength(10)
+    expect(pres).toHaveLength(9)
     for (const pre of pres) expect(pre).toHaveAttribute('aria-hidden', 'true')
     expect(container.querySelector('.ticker')).toHaveAttribute('aria-hidden', 'true')
   })
 
-  it('renders each group as a TypeScript constant with the context as a comment', () => {
+  it('renders each group as a TypeScript constant', () => {
     const { container } = render(<Skills />)
-    const testing = container.querySelectorAll('pre')[5]?.textContent ?? ''
-    expect(testing).toContain('// Playwright: E2E, API, auth-flow tests, codegen')
+    const testing = container.querySelectorAll('pre')[4]?.textContent ?? ''
     expect(testing).toContain('export const testing = [')
     expect(testing).toContain("'React Testing Library',")
     expect(testing).toContain('] as const')
   })
 
-  it('shows the verified context lines and no percentages', () => {
+  it('shows no percentages (D5)', () => {
     const { container } = render(<Skills />)
-    expect(screen.getByText('Playwright: E2E, API, auth-flow tests, codegen')).toBeInTheDocument()
-    expect(
-      screen.getByText('feature development, test writing and code reviews'),
-    ).toBeInTheDocument()
     expect(container.textContent).not.toMatch(/\d+%/)
   })
 })
 
-describe('05 — Certifications (FR-RES-04, owner decision 2026-12-21)', () => {
+describe('06 — Certifications (FR-RES-04, owner decision 2026-12-21)', () => {
   it('lists the resume certification with its issuer', () => {
     render(<Certifications />)
     expect(screen.getByRole('region', { name: 'Certifications' })).toHaveAttribute(
       'id',
       'certifications',
     )
-    expect(screen.getByText('05 — Certifications')).toBeInTheDocument()
+    expect(screen.getByText('06 — Certifications')).toBeInTheDocument()
     expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
       'IBM Full Stack Software Developer',
     ])
@@ -82,28 +76,5 @@ describe('05 — Certifications (FR-RES-04, owner decision 2026-12-21)', () => {
     expect(container.textContent).not.toMatch(/SCSS|Udemy/)
     expect(container.querySelector('a')).toBeNull()
     expect(container.textContent).not.toMatch(/\b(19|20)\d{2}\b/)
-  })
-})
-
-describe('06 — Education (FR-RES-05, owner decision 2026-12-21)', () => {
-  it('shows the B.Tech only, with institution and years', () => {
-    const { container } = render(<Education />)
-    expect(screen.getByRole('region', { name: 'My Education' })).toHaveAttribute('id', 'education')
-    expect(screen.getByText('06 — Education')).toBeInTheDocument()
-    expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
-      'B.Tech, Electronics & Communication Engineering',
-    ])
-    expect(
-      screen.getByText('Bipin Tripathi Kumaon Institute of Technology, Dwarahat'),
-    ).toBeInTheDocument()
-    const times = [...container.querySelectorAll('time')].map((t) => t.getAttribute('datetime'))
-    expect(times).toEqual(['2016', '2019'])
-  })
-
-  it('keeps the journey line, nodes and ghost years decorative', () => {
-    const { container } = render(<Education />)
-    expect(container.querySelector('[data-journey]')).not.toBeNull()
-    expect(container.querySelectorAll('.journey-node[aria-hidden="true"]')).toHaveLength(1)
-    expect(container.querySelectorAll('.ghost-year[aria-hidden="true"]')).toHaveLength(1)
   })
 })

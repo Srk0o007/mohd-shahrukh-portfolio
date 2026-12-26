@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useState, useSyncExternalStore } from 'react'
+import { bulletItemClass } from '@/components/ui/bullet-styles'
 import { ChevronDownIcon } from '@/components/ui/icons'
 import { cn } from '@/lib/cn'
 
@@ -46,10 +47,7 @@ export function HighlightsDisclosure({
           return (
             <li
               key={highlight}
-              className={cn(
-                "relative pl-5.5 before:absolute before:top-[0.75em] before:left-0.5 before:h-0.5 before:w-2 before:bg-accent before:content-['']",
-                collapsed && 'js-collapsed',
-              )}
+              className={cn(bulletItemClass, collapsed && 'js-collapsed')}
               hidden={hydrated && collapsed}
             >
               {highlight}

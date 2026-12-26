@@ -1,14 +1,19 @@
-import { CARD_IMAGE_SIZES, cardFilterClass } from '@/components/projects/layout-classes'
+import {
+  CARD_IMAGE_SIZES,
+  cardFilterClass,
+  WIDE_CARD_IMAGE_SIZES,
+} from '@/components/projects/layout-classes'
 import { ProjectCard } from '@/components/projects/ProjectCard'
 import { ProjectGallery, type FilterOption } from '@/components/projects/ProjectGallery'
 import { Section } from '@/components/ui/Section'
 import { formatCopy, getSectionHeading, projects, uiCopy } from '@/content'
+import { cn } from '@/lib/cn'
 import { countsByFilter } from '@/lib/project-layout'
 import { toProjectView } from '@/lib/project-view'
 
 /**
- * 07 — Projects (FR-PRJ-01–07, DS-07–09, Phase 11.5). All ten projects in content order with
- * their original images in a two-column grid of cards; titles, subtitles and notes verbatim; a
+ * 05 — Projects (FR-PRJ-01–07, DS-07–09, Phase 11.5). All projects in content order with
+ * their images in a two-column grid of cards (a project with highlights spans both columns); titles, subtitles and notes verbatim; a
  * link only where one is verified live. Filter chips beside the heading (ADR 0013).
  */
 export function Projects() {
@@ -45,9 +50,17 @@ export function Projects() {
           <li
             key={project.id}
             data-group={project.group}
-            className={`min-w-0 ${cardFilterClass(project.group)}`}
+            className={cn(
+              'min-w-0',
+              project.highlights && 'sm:col-span-2',
+              cardFilterClass(project.group),
+            )}
           >
-            <ProjectCard project={project} sizes={CARD_IMAGE_SIZES} newTabLabel={uiCopy.newTab} />
+            <ProjectCard
+              project={project}
+              sizes={project.highlights ? WIDE_CARD_IMAGE_SIZES : CARD_IMAGE_SIZES}
+              newTabLabel={uiCopy.newTab}
+            />
           </li>
         ))}
       </ProjectGallery>

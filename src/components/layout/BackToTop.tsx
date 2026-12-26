@@ -21,7 +21,10 @@ export function BackToTop({ label }: BackToTopProps) {
   useEffect(() => {
     const hero = document.getElementById('top')
     if (!hero) return
-    const observer = new IntersectionObserver(([entry]) => setVisible(!entry?.isIntersecting))
+    // A busy page can deliver several entries at once, oldest first: only the last is current.
+    const observer = new IntersectionObserver((entries) =>
+      setVisible(!entries.at(-1)?.isIntersecting),
+    )
     observer.observe(hero)
     return () => observer.disconnect()
   }, [])

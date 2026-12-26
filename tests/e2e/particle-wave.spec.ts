@@ -62,10 +62,11 @@ test.describe('particle wave background', () => {
         return { painted, checksum }
       })
     const first = await snapshot()
-    await page.waitForTimeout(400)
-    const second = await snapshot()
     expect(first.painted).toBeGreaterThan(200)
-    expect(second.checksum).not.toBe(first.checksum)
+    // Poll: slow CI machines can take longer than a fixed wait to draw the next frame.
+    await expect
+      .poll(async () => (await snapshot()).checksum, { timeout: 10_000 })
+      .not.toBe(first.checksum)
   })
 
   test('with reduced motion it draws one still frame and does not animate', async ({ page }) => {

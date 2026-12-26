@@ -514,50 +514,6 @@
     -webkit-text-stroke-color: transparent;
   }
 
-  /* Education journey: the fill follows --progress (set by the motion module; 1 without JS). */
-  .journey {
-    --progress: 1;
-  }
-
-  html[data-js] .journey {
-    --progress: 0;
-  }
-
-  .journey-fill {
-    height: calc(var(--progress) * 100%);
-    background: linear-gradient(var(--color-accent-3), var(--color-accent), var(--color-accent-2));
-    box-shadow: 0 0 14px var(--color-accent);
-  }
-
-  .journey-node {
-    transition:
-      border-color 0.6s var(--ease-soft),
-      box-shadow 0.6s var(--ease-soft),
-      background-color 0.6s var(--ease-soft);
-  }
-
-  html:not([data-js]) .journey-node,
-  [data-lit] > .journey-node {
-    border-color: var(--color-accent);
-    background-color: var(--color-accent);
-    box-shadow:
-      0 0 0 6px rgb(0 194 255 / 0.15),
-      0 0 22px var(--color-accent);
-  }
-
-  .ghost-year {
-    color: transparent;
-    -webkit-text-stroke: 1px rgb(0 194 255 / 0.14);
-    transition:
-      -webkit-text-stroke-color 0.7s var(--ease-soft),
-      translate 0.7s var(--ease-soft);
-  }
-
-  .ed-card:hover .ghost-year {
-    -webkit-text-stroke-color: rgb(0 194 255 / 0.35);
-    translate: -6px -4px;
-  }
-
   /* Testimonial slider: inactive slides dim and soften; the active dot fills over 7 s. */
   .slide-card {
     transition:
@@ -737,15 +693,6 @@ html:not([data-js]) .nojs-flex {
     translate: none !important;
     filter: none !important;
   }
-
-  .journey {
-    --progress: 1 !important;
-  }
-
-  .journey-node {
-    border-color: var(--color-accent) !important;
-    background-color: var(--color-accent) !important;
-  }
 }
 
 /* ---------- Forced colors (NFR-BRW-04) ---------- */
@@ -762,7 +709,6 @@ html:not([data-js]) .nojs-flex {
   }
 
   .sec-num,
-  .ghost-year,
   .ticker {
     display: none;
   }

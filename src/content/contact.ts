@@ -38,6 +38,6 @@ export const ctaBand = {
 } as const satisfies CtaBand
 
 export const footer = {
-  copyrightTemplate: 'Copyright © {year} Mohd Shahrukh. All Rights Reserved.',
-  credit: 'Designed by Mohd Shahrukh',
+  copyrightTemplate: '© {year} Mohd Shahrukh. All rights reserved.',
+  credit: 'Developed by Mohd Shahrukh.',
 } as const satisfies Footer

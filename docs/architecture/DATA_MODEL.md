@@ -59,7 +59,7 @@ export interface SectionHeading {
 }
 export type SectionId =
   | 'about' | 'services' | 'experience' | 'skills' | 'certifications'
-  | 'education' | 'projects' | 'testimonials' | 'contact'
+  | 'projects' | 'testimonials' | 'contact'
 
 export interface CvDocument {
   path: SitePath
@@ -104,7 +104,6 @@ export interface Certification {
   credentialUrl?: HttpsUrl          // no verified value today
 }
 
-export interface Education { degree: string; institution: string; graduated: number }
 
 export type ProjectGroup = 'enterprise' | 'website'
 
@@ -117,6 +116,7 @@ interface ProjectBase {
   description?: string              // owner-supplied only (Q8)
   date?: string                     // verified only
   stack?: readonly string[]         // verified only
+  highlights?: readonly string[]    // resume Projects bullets
   role?: string                     // owner-supplied only
   relatedExperienceId?: Experience['id']
 }
@@ -198,9 +198,9 @@ export interface FilterOption { value: 'all' | ProjectGroup; label: string; stat
 | I-5 | Project, experience and social IDs are unique | `content.test.ts` |
 | I-6 | All `HttpsUrl` values start with `https://` | Template literal type |
 | I-7 | `SiteMeta.title` ≤ 70, `description` ≤ 160 chars | `content.test.ts` |
-| I-8 | Exactly 10 projects; groups: 3 enterprise, 7 website (D6, D10) | `content.test.ts` (an intentional guard against accidental loss) |
+| I-8 | Exactly 11 projects; groups: 3 enterprise, 8 website (D6, D10, 2026-12-27) | `content.test.ts` (an intentional guard against accidental loss) |
 | I-9 | No "Present" in the experience dates (D1); no Twitter link (D4) | `content.test.ts` |
-| I-10 | Section indices are `01`…`09` in page order (DS-02) | `content.test.ts` |
+| I-10 | Section indices are `01`…`08` in page order (DS-02) | `content.test.ts` |
 | I-11 | Every image `alt` is non-empty (none are decorative in content) | `content.test.ts` |
 
 When content intentionally changes (for example, a new project), the guard tests (I-8) are updated in the same PR.

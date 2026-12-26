@@ -14,7 +14,7 @@ const byId = (id: string) => {
 }
 
 describe('toProjectView (DATA_MODEL §4)', () => {
-  it('numbers projects 01–10 in content order', () => {
+  it('numbers projects 01–11 in content order', () => {
     expect(views.map((v) => v.index)).toEqual([
       '01',
       '02',
@@ -26,11 +26,16 @@ describe('toProjectView (DATA_MODEL §4)', () => {
       '08',
       '09',
       '10',
+      '11',
     ])
   })
 
-  it('gives only the live project a link, with descriptive text (FR-PRJ-03)', () => {
-    expect(views.filter((v) => v.link).map((v) => v.id)).toEqual(['sosudatech'])
+  it('gives only the live projects a link, with descriptive text (FR-PRJ-03)', () => {
+    expect(views.filter((v) => v.link).map((v) => v.id)).toEqual(['tickright', 'sosudatech'])
+    expect(byId('tickright').link).toEqual({
+      href: 'https://tickright.mohdshahrukh.in/',
+      text: 'Visit TickRight website',
+    })
     expect(byId('sosudatech').link).toEqual({
       href: 'https://www.sosudatech.com/',
       text: 'Visit SOSUDATECH Pvt. Ltd. website',
@@ -49,7 +54,12 @@ describe('toProjectView (DATA_MODEL §4)', () => {
   })
 
   it('shows verified date and stack only where they exist (FR-PRJ-05)', () => {
-    expect(views.filter((v) => v.meta).map((v) => v.id)).toEqual(['sosudatech'])
+    expect(views.filter((v) => v.meta).map((v) => v.id)).toEqual(['tickright', 'sosudatech'])
+    expect(byId('tickright').meta).toBe(
+      'Dec 2026 – Present · Next.js, TypeScript, Tailwind CSS, Lenis, OpenAI API, Upstash Redis, Vercel',
+    )
+    expect(byId('niles-academy').highlights).toBeUndefined()
+    expect(byId('tickright').highlights).toHaveLength(5)
     expect(byId('sosudatech').meta).toBe(
       'Nov 2020 · HTML5, CSS3, JavaScript, jQuery, Bootstrap 4.5, Photoshop',
     )

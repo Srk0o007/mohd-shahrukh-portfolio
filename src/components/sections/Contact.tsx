@@ -8,7 +8,7 @@ import { contactDetails, formatCopy, getSectionHeading, socialLinks, uiCopy } fr
 import { CONTACT_LIMITS } from '@/lib/validate-contact'
 
 /**
- * 09 — Contact (FR-CON-01–07, FR-SOC-01, COMPONENT_VISUAL_SPEC §20–22, Phase 11.5): the header,
+ * 08 — Contact (FR-CON-01–07, FR-SOC-01, COMPONENT_VISUAL_SPEC §20–22, Phase 11.5): the header,
  * intro and details (each with a cyan left border) on the left; the form in a card on the right.
  * Stacked below 960 px. Copy is word for word from content; the Formspree logic is unchanged.
  */

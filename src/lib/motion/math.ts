@@ -30,24 +30,6 @@ export function isNearViewport(box: { top: number; bottom: number }, viewportHei
   return box.bottom >= -200 && box.top <= viewportHeight + 200
 }
 
-/**
- * Education journey fill, 0–1: starts when the journey's top reaches 60 % down the viewport and
- * is complete when its bottom gets there.
- */
-export function journeyProgress(top: number, height: number, viewportHeight: number): number {
-  if (height <= 0) return 1
-  const progress = (viewportHeight * 0.6 - top) / height
-  return Math.min(1, Math.max(0, progress))
-}
-
-/**
- * A milestone lights up once the fill (progress × journey height) reaches its node, measured
- * from the top of the journey. A 2 px tolerance lights it as the fill touches the node's edge.
- */
-export function isMilestoneLit(progress: number, journeyHeight: number, nodeOffset: number) {
-  return progress * journeyHeight >= nodeOffset - 2
-}
-
 /** Delay for the n-th sibling (0-based) inside a staggered grid or list. */
 export function staggerDelay(index: number): number {
   return Math.min(Math.max(index, 0), STAGGER_MAX_STEPS) * STAGGER_MS
