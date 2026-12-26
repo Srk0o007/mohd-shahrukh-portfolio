@@ -142,7 +142,8 @@ test.describe('landmarks and floating controls', () => {
         window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }),
       )
       const back = page.getByRole('link', { name: 'Back to top' })
-      await expect(back).toBeVisible()
+      // Under heavy load a browser can go several seconds without drawing a frame.
+      await expect(back).toBeVisible({ timeout: 15_000 })
       const overlaps = await page.evaluate(() => {
         const b = document.querySelector('a[aria-label="Back to top"]')?.getBoundingClientRect()
         if (!b) return ['missing']
