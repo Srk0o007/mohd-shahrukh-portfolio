@@ -28,10 +28,10 @@ describe('SiteHeader (FR-NAV-01, D15)', () => {
 
   it('offers the CV download with format and size in its accessible name', () => {
     render(<SiteHeader />)
-    const cv = screen.getByRole('link', { name: 'Download CV (PDF, 60 KB, opens in new tab)' })
+    const cv = screen.getByRole('link', { name: 'Download CV (PDF, 66 KB, opens in new tab)' })
     expect(cv).toHaveAttribute(
       'href',
-      '/Mohd_Shahrukh_FrontEnd_Developer_6Years_Experience_Resume.pdf',
+      '/Mohd_Shahrukh_Frontend_Engineer_6Years_Experience_Master_Resume.pdf',
     )
     expect(cv).toHaveAttribute('target', '_blank')
     expect(cv).toHaveAttribute('rel', 'noopener noreferrer')
@@ -49,10 +49,8 @@ describe('SiteFooter (FR-FTR-01, FR-SOC-01)', () => {
   it('shows the copyright with the current year and the credit', () => {
     render(<SiteFooter />)
     const year = new Date().getFullYear()
-    expect(
-      screen.getByText(`Copyright © ${year} Mohd Shahrukh. All Rights Reserved.`),
-    ).toBeInTheDocument()
-    expect(screen.getByText('Designed by Mohd Shahrukh')).toBeInTheDocument()
+    expect(screen.getByText(`© ${year} Mohd Shahrukh. All rights reserved.`)).toBeInTheDocument()
+    expect(screen.getByText('Developed by Mohd Shahrukh.')).toBeInTheDocument()
   })
 
   it('has only the copyright and the credit: no wordmark, no social links (2026-11-05)', () => {

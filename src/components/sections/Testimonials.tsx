@@ -6,7 +6,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { formatCopy, getSectionHeading, testimonials, uiCopy } from '@/content'
 
 /**
- * 08 — Testimonials (FR-TST-01, COMPONENT_VISUAL_SPEC §19, Phase 11.5): a slider with one large
+ * 07 — Testimonials (FR-TST-01, COMPONENT_VISUAL_SPEC §19, Phase 11.5): a slider with one large
  * centred quote at a time (ADR 0016, supersedes A2). Quotes word for word, names and roles only
  * (D18). The cards are server-rendered; the slider island only moves between them.
  */

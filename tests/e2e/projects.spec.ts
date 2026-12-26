@@ -9,9 +9,9 @@ const ENTERPRISE = [
   'Campaign Management',
 ]
 const FILTERS = [
-  { name: 'All', count: 10 },
+  { name: 'All', count: 11 },
   { name: 'Enterprise products', count: 3 },
-  { name: 'Websites', count: 7 },
+  { name: 'Websites', count: 8 },
 ] as const
 
 const section = (page: Page) => page.locator('section#projects')
@@ -51,7 +51,7 @@ test.describe('project filter (FR-PRJ-02, AC-PRJ-2)', () => {
         await expect(chip(page, f.name)).toHaveAttribute('aria-pressed', 'true')
         await expect(chip(page, f.name)).toBeFocused()
         await expect(visibleCards(page)).toHaveCount(f.count)
-        await expect(status).toHaveText(`Showing ${f.count} of 10 projects`)
+        await expect(status).toHaveText(`Showing ${f.count} of 11 projects`)
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         )
@@ -64,16 +64,22 @@ test.describe('project filter (FR-PRJ-02, AC-PRJ-2)', () => {
 })
 
 test.describe('uniform grid (Phase 11.5) in every filter state', () => {
-  test('≥ 640: two equal columns of 16:10 frames, rows aligned', async ({ page }) => {
+  test('≥ 640: TickRight spans both columns, then two equal columns; 16:10 frames, rows aligned', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto('/')
     for (const name of ['All', 'Enterprise products', 'Websites']) {
       await chip(page, name).click()
-      const all = await boxes(page)
+      const visible = await boxes(page)
+      for (const b of visible) expect(b.ratio).toBe(1.6)
+      const all = visible.filter((b) => b.title !== 'TickRight')
+      const wide = visible.find((b) => b.title === 'TickRight')
+      expect(Boolean(wide)).toBe(name !== 'Enterprise products')
+      if (wide) expect(wide.width).toBeGreaterThan((all[0]?.width ?? 0) * 2)
       expect(new Set(all.map((b) => b.width)).size).toBe(1)
       expect(new Set(all.map((b) => b.x)).size).toBe(2)
       for (let i = 0; i + 1 < all.length; i += 2) expect(all[i + 1]?.y).toBe(all[i]?.y)
-      for (const b of all) expect(b.ratio).toBe(1.6)
     }
   })
 
@@ -87,17 +93,21 @@ test.describe('uniform grid (Phase 11.5) in every filter state', () => {
 })
 
 test.describe('project cards (FR-PRJ-03–07)', () => {
-  test('only SOSUDATECH links out, in a new tab; images lazy-load with dimensions', async ({
+  test('only TickRight and SOSUDATECH link out, in a new tab; images lazy-load with dimensions', async ({
     page,
   }) => {
     await page.goto('/')
     const links = section(page).getByRole('link')
-    await expect(links).toHaveCount(1)
-    await expect(links.first()).toHaveAccessibleName(
+    await expect(links).toHaveCount(2)
+    await expect(links.first()).toHaveAccessibleName('Visit TickRight website (opens in new tab)')
+    await expect(links.first()).toHaveAttribute('href', 'https://tickright.mohdshahrukh.in/')
+    await expect(links.last()).toHaveAccessibleName(
       'Visit SOSUDATECH Pvt. Ltd. website (opens in new tab)',
     )
-    await expect(links.first()).toHaveAttribute('href', 'https://www.sosudatech.com/')
-    await expect(links.first()).toHaveAttribute('rel', 'noopener noreferrer')
+    await expect(links.last()).toHaveAttribute('href', 'https://www.sosudatech.com/')
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    }
     await expect(section(page).getByText('Internal product — no public link')).toHaveCount(3)
     for (const img of await section(page).locator('img').all()) {
       await expect(img).toHaveAttribute('loading', 'lazy')
@@ -215,9 +225,9 @@ test.describe('without JavaScript (NFR-BRW-03)', () => {
     await expect(testimonials.getByRole('button')).toHaveCount(0)
   })
 
-  test('all ten projects are visible and the filter is hidden', async ({ page }) => {
+  test('all eleven projects are visible and the filter is hidden', async ({ page }) => {
     await page.goto('/')
-    await expect(visibleCards(page)).toHaveCount(10)
+    await expect(visibleCards(page)).toHaveCount(11)
     await expect(section(page).getByRole('button')).toHaveCount(0)
   })
 })

@@ -84,7 +84,7 @@ for (const width of [375, 1280]) {
         'Mohd Shahrukh',
         width < 1280 ? 'Open menu' : 'About',
         'View My Work',
-        'Show all 15 highlights',
+        'Show all 14 highlights',
         'Show all 5 highlights',
         'All',
         'Enterprise products',

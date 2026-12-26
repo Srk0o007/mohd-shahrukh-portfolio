@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
 export interface SectionHeaderProps {
-  /** '01' … '09' (DS-02). */
+  /** '01' … '08' (DS-02). */
   index: string
   eyebrow: string
   heading: string

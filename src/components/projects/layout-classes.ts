@@ -17,3 +17,6 @@ export function cardFilterClass(group: ProjectGroup): string {
 
 /** Two equal columns from 640 px inside the 1180 px container (COMPONENT_ARCHITECTURE §6). */
 export const CARD_IMAGE_SIZES = '(min-width: 1220px) 580px, (min-width: 640px) 48vw, 100vw'
+
+/** A card with highlights spans both columns; from 960 px its image takes the left half. */
+export const WIDE_CARD_IMAGE_SIZES = '(min-width: 1220px) 590px, (min-width: 960px) 48vw, 100vw'

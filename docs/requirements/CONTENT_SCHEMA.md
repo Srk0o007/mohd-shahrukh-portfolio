@@ -74,7 +74,6 @@ Plus a header action: Download CV (§11).
 | `experience` | Experience | My Experience | `[S]` |
 | `skills` | Skills | My Skills | `[S]` |
 | `certifications` | — | Certifications | `[S]` |
-| `education` | — | My Education | `[S]` |
 | `projects` | Projects | Some Of My Most Recent Projects | `[S]` |
 | `testimonials` | Testimonials | What My Colleagues Say | `[S]` |
 | `contact` | Contact | Let's get in touch | `[S]` |
@@ -124,17 +123,16 @@ Source: `[R]`, D1. Display format: `MMM YYYY – MMM YYYY` (e.g. "May 2024 – O
 | # | label | skills | context |
 |---|---|---|---|
 | 1 | Languages | JavaScript (ES6+), TypeScript, HTML5, CSS3 | — |
-| 2 | React & State Management | React.js (hooks, custom hooks, Context API), Next.js (App Router, SSR, SSG), Redux Toolkit (client state), React Query / TanStack Query (server state, caching, mutations) | — |
-| 3 | Architecture | Component libraries, design systems, layered architecture (models, services, views) | — |
-| 4 | API Integration | REST APIs, async request handling, request deduplication, parallel API calls, race-condition fixes | — |
-| 5 | Security | SSO, token lifecycle, session management, secure redirects | — |
-| 6 | Testing | Jest, React Testing Library, Vitest, Playwright with TypeScript | Playwright: E2E, API, auth-flow tests, codegen |
-| 7 | Performance & Accessibility | Lighthouse, Core Web Vitals, image compression, WCAG 2.1 AA, ARIA, keyboard navigation, screen-reader support | — |
-| 8 | Styling & UI | CSS Modules, SCSS/SASS, Tailwind CSS, Bootstrap 5, shadcn/ui, Material UI, Radix UI | — |
-| 9 | Build & Tools | Git, GitHub/GitLab/Bitbucket, Vite, npm, CI/CD pipelines, Docker, AWS S3, CloudFront, Figma | — |
-| 10 | AI-Assisted Development | Claude Code, Codex | feature development, test writing and code reviews |
+| 2 | React & State | React.js, Next.js (App Router, SSR, SSG), Redux Toolkit, React Query / TanStack Query, Context API | — |
+| 3 | Architecture & APIs | Component libraries, design systems, layered architecture, REST APIs, request deduplication | — |
+| 4 | Styling & UI | CSS Modules, SCSS/SASS, Tailwind CSS, Bootstrap 5, shadcn/ui, Material UI, Radix UI | — |
+| 5 | Testing | Jest, React Testing Library, Vitest, Playwright (E2E, API and authentication-flow tests) | — |
+| 6 | Performance & Accessibility | Lighthouse, Core Web Vitals, WCAG 2.1 AA, ARIA, keyboard and screen-reader support | — |
+| 7 | Security | SSO, OAuth 2.0 (PKCE), token lifecycle, session management, API rate limiting | — |
+| 8 | AI | OpenAI API, structured output validation, rule-based output checks, Claude Code, Codex | — |
+| 9 | Build & Tools | Vite, npm, Git (branching, pull requests, code reviews), GitHub/GitLab/Bitbucket, CI/CD pipelines, Docker, AWS S3, CloudFront, Vercel, Figma | — |
 
-Source: `[R]` (21 Dec 2026 resume, Technical Skills), D5. There is **no** proficiency or percentage field.
+Source: `[R]` (27 Dec 2026 master resume, Technical Skills), D5. There is **no** proficiency or percentage field.
 
 ## 8. `Certification[]`
 
@@ -154,19 +152,7 @@ Source: `[R]` (21 Dec 2026 resume, Technical Skills), D5. There is **no** profic
 
 ## 9. `Education[]`
 
-| Field | Type | Req. | Value |
-|---|---|---|---|
-| `degree` | string | ✓ | e.g. Bachelor in Electronics & Communication Engineering |
-| `institution` | string | ✓ | e.g. Bipin Tripathi Kumaon Institute Of Technology |
-| `from` | number (year) | ✓ | e.g. 2016 |
-| `to` | number (year) | ✓ | e.g. 2019 |
-
-Source: `[S]`, the live site's "My Education", word for word. **Three entries** (owner decision 2026-11-05; supersedes D2's single B.Tech entry):
-- Bachelor in Electronics & Communication Engineering, Bipin Tripathi Kumaon Institute Of Technology, 2016–2019;
-- Diploma in Electronics Engineering, Government Polytechnic Nainital, 2012–2015;
-- Intermediate, Mahatma Gandhi Inter College, 2010–2012.
-
-`uiCopy.graduated` was removed.
+The Education section and its content were removed on 2026-12-27 (owner decision). The degree is still on the CV.
 
 ## 10. `Project[]`
 
@@ -183,6 +169,7 @@ Source: `[S]`, the live site's "My Education", word for word. **Three entries** 
 | `description` | string | — | Owner-supplied only (Q8) |
 | `date` | string | — | Verified only |
 | `stack` | string[] | — | Verified only |
+| `highlights` | string[] | — | `[R]` Projects bullets, verbatim |
 | `role` | string | — | Owner-supplied only |
 | `relatedExperienceId` | slug | — | Only where [R] states the relationship |
 
@@ -190,6 +177,7 @@ Group labels: `enterprise` → "Enterprise products"; `website` → "Websites" (
 
 | # | id | title | subtitle | group | linkStatus | url | note | Extra verified fields |
 |---|---|---|---|---|---|---|---|---|
+| — | `tickright` | TickRight | Resume and job description matching tool | website | **live** | `https://tickright.mohdshahrukh.in/` | — | `date`, `stack`, 5 `highlights` ([R] Projects) |
 | 1 | `digital-asset-management` | Digital Asset Management | Marketing Resource Management (MRM) | enterprise | none | — | Internal product — no public link | — |
 | 2 | `approval-software-management` | Approval Software Management | Collaborate - Approval & Review Workflows | enterprise | none | — | Internal product — no public link | — |
 | 3 | `campaign-management` | Campaign Management | LAM - Campaign Management Software | enterprise | none | — | Internal product — no public link | `relatedExperienceId: brandsystems` ([R] names LAM at BrandSystems) |
@@ -200,6 +188,8 @@ Group labels: `enterprise` → "Enterprise products"; `website` → "Websites" (
 | 8 | `niles-academy` | Niles Academy | Education & Teaching | website | pending | — | — | — |
 | 9 | `swiss-cosmetics` | Swiss Cosmetics | Beauty & Fashion | website | pending | — | — | — |
 | 10 | `frontier-mining-solutions` | Frontier Mining Solutions | Mining Services | website | pending | — | — | — |
+
+TickRight was added on 2026-12-27 and comes first on the page, so the cards of rows 1–10 show 02–11. The resume's portfolio project is left out because visitors are already on it (owner decision 2026-12-27).
 
 **Image alt text.** This is new descriptive text, derived only from the verified titles:
 
@@ -222,11 +212,11 @@ The old dead URLs are kept in [CONTENT_INVENTORY §12](../audit/CONTENT_INVENTOR
 
 | Field | Type | Req. | Value |
 |---|---|---|---|
-| `path` | Path | ✓ | `/Mohd_Shahrukh_FrontEnd_Developer_6Years_Experience_Resume.pdf` (21 Dec 2026 resume, from 2026-12-21) |
+| `path` | Path | ✓ | `/Mohd_Shahrukh_Frontend_Engineer_6Years_Experience_Master_Resume.pdf` (master resume, from 2026-12-27) |
 | `label` | string | ✓ | "Download CV" |
 | `format` | string | ✓ | "PDF" |
-| `sizeLabel` | string | ✓ | "60 KB" (the actual file size, recalculated whenever the file changes) |
-| `updated` | YearMonth | ✓ | 2026-11 |
+| `sizeLabel` | string | ✓ | "66 KB" (the actual file size, recalculated whenever the file changes) |
+| `updated` | YearMonth | ✓ | 2026-12 |
 
 Source: D7 (`C:\Users\saurabh bhatt\Downloads\Mohd_Shahrukh_Resume_03_nov_2026.pdf`).
 
@@ -281,8 +271,8 @@ Twitter/X is excluded (D4).
 
 | Field | Value | Source |
 |---|---|---|
-| `copyright` | "Copyright © {year} Mohd Shahrukh. All Rights Reserved." | `[S]`; year computed at build time |
-| `credit` | "Designed by Mohd Shahrukh" | `[S]` |
+| `copyright` | "© {year} Mohd Shahrukh. All rights reserved." | Owner decision 2026-12-27; year computed at build time |
+| `credit` | "Developed by Mohd Shahrukh." | Owner decision 2026-12-27 |
 
 ## 13. `UiCopy`: new functional interface text
 

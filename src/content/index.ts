@@ -1,7 +1,6 @@
 /** Single export surface for all site content (ADR 0003, NFR-MNT-03). */
 export { certifications } from './certifications'
 export { contactDetails, ctaBand, footer, socialLinks } from './contact'
-export { education } from './education'
 export { experience } from './experience'
 export { profile } from './profile'
 export { projects } from './projects'

@@ -42,14 +42,13 @@ export type SectionId =
   | 'experience'
   | 'skills'
   | 'certifications'
-  | 'education'
   | 'projects'
   | 'testimonials'
   | 'contact'
 
 export interface SectionHeading {
   id: SectionId
-  /** '01' … '09' in page order (DS-02). */
+  /** '01' … '08' in page order (DS-02). */
   index: string
   /** Matches the nav label where the section is in the nav (D15). */
   eyebrow: string
@@ -111,15 +110,6 @@ export interface Certification {
   credentialUrl?: HttpsUrl
 }
 
-export interface Education {
-  degree: string
-  institution: string
-  /** Start year (Phase 11.5, owner decision 2026-11-05). */
-  from: number
-  /** End year. */
-  to: number
-}
-
 export type ProjectGroup = 'enterprise' | 'website'
 
 interface ProjectBase {
@@ -131,6 +121,8 @@ interface ProjectBase {
   description?: string
   date?: string
   stack?: readonly string[]
+  /** What was built, from the resume's Projects section. */
+  highlights?: readonly [string, ...string[]]
   role?: string
   relatedExperienceId?: ExperienceId
 }

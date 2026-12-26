@@ -39,18 +39,18 @@ describe('03 — Experience (FR-RES-01, D1)', () => {
     expect(container.textContent).not.toMatch(/\bPresent\b/)
   })
 
-  it('contains every highlight word for word (15 / 5 / 4)', () => {
+  it('contains every highlight word for word (14 / 5 / 2)', () => {
     render(<Experience />)
     const items = screen.getAllByRole('listitem', { hidden: true })
     const all = experience.flatMap((role) => role.highlights)
-    expect(all).toHaveLength(24)
+    expect(all).toHaveLength(21)
     for (const highlight of all) expect(items.some((li) => li.textContent === highlight)).toBe(true)
   })
 
   it('offers disclosure only for the role with more than four highlights', () => {
     render(<Experience />)
     expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual([
-      'Show all 15 highlights',
+      'Show all 14 highlights',
       'Show all 5 highlights',
     ])
   })
@@ -72,7 +72,10 @@ describe('03 — Experience (FR-RES-01, D1)', () => {
     render(<Experience />)
     const region = screen.getByRole('region', { name: 'My Experience' })
     expect(
-      within(region).getByRole('link', { name: 'Download CV (PDF, 60 KB, opens in new tab)' }),
-    ).toHaveAttribute('href', '/Mohd_Shahrukh_FrontEnd_Developer_6Years_Experience_Resume.pdf')
+      within(region).getByRole('link', { name: 'Download CV (PDF, 66 KB, opens in new tab)' }),
+    ).toHaveAttribute(
+      'href',
+      '/Mohd_Shahrukh_Frontend_Engineer_6Years_Experience_Master_Resume.pdf',
+    )
   })
 })

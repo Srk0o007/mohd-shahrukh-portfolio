@@ -50,7 +50,6 @@ mohd-shahrukh-portfolio/
 │   │   │   ├── Skills.tsx
 │   │   │   ├── Certifications.tsx
 │   │   │   ├── CredentialRow.tsx        # shared row + section for Certifications / Education
-│   │   │   ├── Education.tsx
 │   │   │   ├── Projects.tsx             # server: builds ProjectViews + layouts; cards as children
 │   │   │   ├── HireCta.tsx
 │   │   │   ├── Testimonials.tsx
@@ -86,7 +85,6 @@ mohd-shahrukh-portfolio/
 │   │   ├── experience.ts
 │   │   ├── skills.ts
 │   │   ├── certifications.ts
-│   │   ├── education.ts
 │   │   ├── projects.ts
 │   │   ├── testimonials.ts
 │   │   ├── contact.ts                   # contact details, social links, CTA band, footer

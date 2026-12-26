@@ -15,7 +15,7 @@ Tokens refer to [COLOR_TOKENS.md](COLOR_TOKENS.md) (colours), [TYPOGRAPHY.md](TY
 > - **Hero:** a morphing portrait with orbits.
 > - **Section headers:** an eyebrow and an outlined number.
 > - **Skills:** editor tabs, a code view and a ticker.
-> - **Education:** a journey timeline with 3 entries.
+> - **Education:** a journey timeline (removed on 2026-12-27 (owner decision)).
 > - **Projects:** a uniform 2-column grid.
 > - **Testimonials:** a slider.
 > - **Footer:** copyright and credit only.
@@ -292,7 +292,7 @@ Glyphs are `aria-hidden`; the visible text carries the meaning. Height 24 px; pa
 
 | Property | Spec |
 |---|---|
-| Layout | 1 px `rule` top; copyright · "Designed by Mohd Shahrukh" · social **text links** (GitHub, LinkedIn, Email); stacked < 768 |
+| Layout | 1 px `rule` top; copyright · "Developed by Mohd Shahrukh." · social **text links** (GitHub, LinkedIn, Email); stacked < 768 |
 | Type | `small`, `text-muted` |
 | Spacing | 48 px top padding; 40 px bottom below 768 px, 96 px from 768 px, so the right-aligned links stay clear of the fixed back-to-top button at the end of the page (Phase 10) |
 

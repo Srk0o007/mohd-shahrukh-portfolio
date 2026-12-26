@@ -85,13 +85,12 @@ Single page, in this order. Final visual layout is decided in Phase 04.
 | 4 | Services | `#services` | Services |
 | 5 | Experience | `#experience` | Experience |
 | 6 | Skills | `#skills` | Skills |
-| 7 | Certifications | `#certifications` | — |
-| 8 | Education | `#education` | — |
-| 9 | Projects | `#projects` | Projects |
-| 10 | Hire CTA band | — | — |
-| 11 | Testimonials | `#testimonials` | Testimonials |
-| 12 | Contact | `#contact` | Contact |
-| 13 | Footer | — | — |
+| 7 | Projects | `#projects` | Projects |
+| 8 | Certifications | `#certifications` | — |
+| 9 | Hire CTA band | — | — |
+| 10 | Testimonials | `#testimonials` | Testimonials |
+| 11 | Contact | `#contact` | Contact |
+| 12 | Footer | — | — |
 | — | 404 page | separate route | — |
 
 ## 8. Decisions
@@ -101,7 +100,7 @@ Single page, in this order. Final visual layout is decided in Phase 04.
 See [CONTENT_INVENTORY.md §2](../audit/CONTENT_INVENTORY.md#2-owner-decisions-2026-11-03).
 
 - **D1:** AltInvest shown as May 2024 – Oct 2026, with no availability statement.
-- **D2:** Education is B.Tech only.
+- **D2:** ~~Education is B.Tech only.~~ The Education section was removed on 2026-12-27 (owner decision).
 - **D3:** Certifications are IBM, JavaScript and React.
 - **D4:** No second phone number and no Twitter.
 - **D5:** Grouped skills, no percentages.

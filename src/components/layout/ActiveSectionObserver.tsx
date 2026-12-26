@@ -14,7 +14,7 @@ export interface ActiveSectionObserverProps {
  *   Sections are observed with IntersectionObserver against a reading line 40% down the
  *   viewport; there is no per-scroll React state. The id is also written to
  *   `<html data-section>` so the mobile menu can mark the same item when it opens.
- *   Sections without a nav item (hero, certifications, education) clear the mark.
+ *   Sections without a nav item (hero, certifications) clear the mark.
  * - FR-NAV-06: legacy anchors (#home, #resume, #portfolio, #testimonial) are redirected to the
  *   matching section on load and on hash changes.
  */

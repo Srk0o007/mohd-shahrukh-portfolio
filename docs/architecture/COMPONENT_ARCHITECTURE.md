@@ -46,7 +46,6 @@ RootLayout [S]                                   app/layout.tsx
 │   │       └── HighlightsDisclosure [C] {count, labels, children}
 │   ├── Skills [S] {skillGroups}
 │   ├── Certifications [S] {certifications}
-│   ├── Education [S] {education}
 │   ├── Projects [S] {heading}                          (ADR 0013)
 │   │   └── ProjectGallery [C] {filters: FilterOption[], children}
 │   │       └── <li> ×10 [S] (classes for every filter state)

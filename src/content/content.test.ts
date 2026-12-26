@@ -8,7 +8,6 @@ import * as content from './index'
 import {
   certifications,
   contactDetails,
-  education,
   experience,
   navItems,
   profile,
@@ -34,7 +33,6 @@ function strings(value: unknown, path = 'content'): Array<[string, string]> {
 const contentStrings = strings({
   certifications,
   contactDetails,
-  education,
   experience,
   navItems,
   profile: { ...profile, portrait: { alt: profile.portrait.alt } },
@@ -70,7 +68,7 @@ describe('I-2 / I-3 project link status', () => {
   it('preserves the approved link statuses (D6, D11)', () => {
     const byStatus = (status: string) =>
       projects.filter((p) => p.linkStatus === status).map((p) => p.id)
-    expect(byStatus('live')).toEqual(['sosudatech'])
+    expect(byStatus('live')).toEqual(['tickright', 'sosudatech'])
     expect(byStatus('none')).toEqual([
       'digital-asset-management',
       'approval-software-management',
@@ -89,13 +87,13 @@ describe('I-4 experience order', () => {
     expect([...starts].sort((a, b) => b - a)).toEqual(starts)
   })
 
-  it('matches the verified employment dates (D1, resume of 21 Dec 2026)', () => {
+  it('matches the verified employment dates (D1, master resume of 27 Dec 2026)', () => {
     expect(experience.map((r) => [r.id, r.start, r.end])).toEqual([
       ['altinvest', '2024-05', '2026-10'],
       ['brandsystems', '2021-12', '2024-04'],
       ['sosudatech', '2020-09', '2021-11'],
     ])
-    expect(experience.map((r) => r.highlights.length)).toEqual([15, 5, 4])
+    expect(experience.map((r) => r.highlights.length)).toEqual([14, 5, 2])
   })
 })
 
@@ -127,9 +125,10 @@ describe('I-7 metadata lengths', () => {
   })
 })
 
-describe('I-8 exactly ten projects (D6, D10, D16)', () => {
-  it('keeps all ten projects in live-site order with approved groups', () => {
+describe('I-8 exactly eleven projects (D6, D10, D16, owner request 2026-12-27)', () => {
+  it('has TickRight, then all ten live-site projects in order, with approved groups', () => {
     expect(projects.map((p) => [p.id, p.group])).toEqual([
+      ['tickright', 'website'],
       ['digital-asset-management', 'enterprise'],
       ['approval-software-management', 'enterprise'],
       ['campaign-management', 'enterprise'],
@@ -143,8 +142,8 @@ describe('I-8 exactly ten projects (D6, D10, D16)', () => {
     ])
   })
 
-  it('keeps the live-site title for project #1 (D16)', () => {
-    expect(projects[0]).toMatchObject({
+  it('keeps the live-site title for Digital Asset Management (D16)', () => {
+    expect(projects.find((p) => p.id === 'digital-asset-management')).toMatchObject({
       title: 'Digital Asset Management',
       subtitle: 'Marketing Resource Management (MRM)',
     })
@@ -155,7 +154,9 @@ describe('I-9 owner decisions are respected', () => {
   const all = contentStrings.map(([, v]) => v).join('\n')
 
   it('has no "Present" employment (D1) and no targeting statement (D13)', () => {
-    expect(all).not.toMatch(/\bPresent\b/)
+    // Ongoing personal projects may say "Present"; employment may not.
+    const employment = strings({ experience, profile: profile.summary }).map(([, v]) => v)
+    expect(employment.join('\n')).not.toMatch(/\bPresent\b/)
     expect(all).not.toMatch(/Targeting SDE-2/)
   })
 
@@ -165,13 +166,9 @@ describe('I-9 owner decisions are respected', () => {
     expect(all).not.toContain('9458156004')
   })
 
-  it('has the resume education and certification only (owner decision 2026-12-21), grouped skills (D5)', () => {
-    expect(education.map((e) => [e.degree, e.from, e.to])).toEqual([
-      ['B.Tech, Electronics & Communication Engineering', 2016, 2019],
-    ])
-    for (const entry of education) expect(entry.from).toBeLessThan(entry.to)
+  it('has the resume certification only (owner decision 2026-12-21), grouped skills (D5)', () => {
     expect(certifications.map((c) => c.name)).toEqual(['IBM Full Stack Software Developer'])
-    expect(skillGroups).toHaveLength(10)
+    expect(skillGroups).toHaveLength(9)
     expect(all).not.toMatch(/\d+%/)
   })
 
@@ -184,7 +181,7 @@ describe('I-9 owner decisions are respected', () => {
 })
 
 describe('I-10 section indices', () => {
-  it('runs 01 … 09 in page order (DS-02)', () => {
+  it('runs 01 … 08 in page order (DS-02)', () => {
     expect(sectionHeadings.map((s) => s.index)).toEqual([
       '01',
       '02',
@@ -194,7 +191,6 @@ describe('I-10 section indices', () => {
       '06',
       '07',
       '08',
-      '09',
     ])
   })
 })

@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 
 /**
  * Loads the scroll-motion module (ADR 0016) once the browser is idle after load: header
- * density, parallax, scroll reveal and the education journey. It is a separate chunk, so it
+ * density, parallax and scroll reveal. It is a separate chunk, so it
  * adds nothing to the first-load JS budget (NFR-PERF-05), and it renders nothing. It restarts
  * on route changes so the new page's elements are picked up.
  */

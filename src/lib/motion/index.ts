@@ -1,11 +1,4 @@
-import {
-  HEADER_SCROLL_PX,
-  isMilestoneLit,
-  isNearViewport,
-  journeyProgress,
-  parallaxOffset,
-  staggerDelay,
-} from './math'
+import { HEADER_SCROLL_PX, isNearViewport, parallaxOffset, staggerDelay } from './math'
 
 /**
  * Scroll motion for the whole page (ADR 0016), loaded lazily by `MotionLayer` after the browser
@@ -13,8 +6,7 @@ import {
  * drives:
  * - the header: `data-scrolled` past 24 px (denser glass, cyan rim);
  * - parallax: `[data-speed]` layers move with `transform: translate3d` relative to their
- *   parent's distance from the viewport centre (35 % below 768 px, off under reduced motion);
- * - the education journey: `--progress` on `[data-journey]` and `data-lit` on each milestone.
+ *   parent's distance from the viewport centre (35 % below 768 px, off under reduced motion).
  * A `focusin` listener also keeps focused content clear of the sticky header (WCAG 2.4.11).
  *
  * Scroll reveal uses two IntersectionObservers: `[data-reveal]` elements fade in once 8 % of
@@ -33,8 +25,6 @@ export function createMotion(): { destroy: () => void } {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
   const header = document.getElementById('site-header')
   const layers = Array.from(document.querySelectorAll<HTMLElement>('[data-speed]'))
-  const journey = document.querySelector<HTMLElement>('[data-journey]')
-  const nodes = journey ? Array.from(journey.querySelectorAll<HTMLElement>('.journey-node')) : []
 
   const parallax = () => {
     const viewport = { width: window.innerWidth, height: window.innerHeight }
@@ -52,23 +42,11 @@ export function createMotion(): { destroy: () => void } {
     for (const layer of layers) layer.style.transform = ''
   }
 
-  const drawJourney = () => {
-    if (!journey) return
-    const box = journey.getBoundingClientRect()
-    const progress = reduce.matches ? 1 : journeyProgress(box.top, box.height, window.innerHeight)
-    journey.style.setProperty('--progress', progress.toFixed(3))
-    for (const node of nodes) {
-      const offset = node.getBoundingClientRect().top - box.top
-      node.parentElement?.toggleAttribute('data-lit', isMilestoneLit(progress, box.height, offset))
-    }
-  }
-
   let frame = 0
   const update = () => {
     frame = 0
     header?.toggleAttribute('data-scrolled', window.scrollY > HEADER_SCROLL_PX)
     if (!reduce.matches) parallax()
-    drawJourney()
   }
   const schedule = () => {
     if (!frame) frame = window.requestAnimationFrame(update)

@@ -18,14 +18,14 @@ describe('Hire CTA band (FR-CTA-01, DS-10)', () => {
   })
 })
 
-describe('08 — Testimonials (FR-TST-01, ADR 0016)', () => {
+describe('07 — Testimonials (FR-TST-01, ADR 0016)', () => {
   it('is a labelled region with the numbered eyebrow', () => {
     render(<Testimonials />)
     expect(screen.getByRole('region', { name: 'What My Colleagues Say' })).toHaveAttribute(
       'id',
       'testimonials',
     )
-    expect(screen.getByText('08 — Testimonials')).toBeInTheDocument()
+    expect(screen.getByText('07 — Testimonials')).toBeInTheDocument()
   })
 
   it('shows both endorsements as figures with verbatim quotes, names, roles and photos', () => {

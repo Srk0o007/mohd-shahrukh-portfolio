@@ -70,7 +70,7 @@ CI (`.github/workflows/ci.yml`) runs all of the above on every pull request, plu
 
 ### Updating content
 
-All copy, links and images live in `src/content/` (typed, single source). For example, when a re-deployed project gets a URL, set `linkStatus: 'live'` and `url` on its entry in `src/content/projects.ts`; no component changes are needed. The card then shows "Visit … website ↗" and the hover zoom automatically. Also update the approved link statuses in `src/content/content.test.ts` (I-2/I-3), which pin which projects are live. The content tests (`src/content/content.test.ts`) guard the approved facts: ten projects, employment dates, and the owner decisions.
+All copy, links and images live in `src/content/` (typed, single source). For example, when a re-deployed project gets a URL, set `linkStatus: 'live'` and `url` on its entry in `src/content/projects.ts`; no component changes are needed. The card then shows "Visit … website ↗" and the hover zoom automatically. Also update the approved link statuses in `src/content/content.test.ts` (I-2/I-3), which pin which projects are live. The content tests (`src/content/content.test.ts`) guard the approved facts: eleven projects, employment dates, and the owner decisions.
 
 ## Repository structure
 

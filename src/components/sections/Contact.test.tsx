@@ -32,12 +32,12 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-describe('09 — Contact details (FR-CON-01, FR-SOC-01)', () => {
+describe('08 — Contact details (FR-CON-01, FR-SOC-01)', () => {
   it('is a labelled region with the heading, intro and details word for word', () => {
     render(<Contact />)
     const region = screen.getByRole('region', { name: "Let's get in touch" })
     expect(region).toHaveAttribute('id', 'contact')
-    expect(screen.getByText('09 — Contact')).toBeInTheDocument()
+    expect(screen.getByText('08 — Contact')).toBeInTheDocument()
     expect(
       screen.getByText(/I enjoy discussing new projects and design challenges\./),
     ).toBeInTheDocument()

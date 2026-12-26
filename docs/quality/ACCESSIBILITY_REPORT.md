@@ -202,7 +202,7 @@ About 10 minutes. With NVDA, use Chrome on Windows; with VoiceOver, use Safari o
    - Swipe or Tab through it: focus stays inside the menu.
    - Choose "Projects": the menu closes and the Projects section is announced.
 4. **Theme.** The button says "Switch to dark theme". After you activate it, it says "Switch to light theme".
-5. **Project filter.** Activate "Enterprise products": it's announced as pressed, then "Showing 3 of 10 projects".
+5. **Project filter.** Activate "Enterprise products": it's announced as pressed, then "Showing 3 of 11 projects".
 6. **Experience.** "Show all 11 highlights" is announced as collapsed, then expanded after you activate it.
 7. **CV link.** "Download CV (PDF, 72 KB)".
 8. **Contact form.**
