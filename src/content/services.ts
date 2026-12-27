@@ -1,29 +1,28 @@
 import type { Service } from './types'
 
-/** CONTENT_SCHEMA §5 — [S] verbatim (D20). */
+/** CONTENT_SCHEMA §5 — owner-supplied text (2026-12-27), replacing the live-site copy (D20). */
 export const services = [
   {
     title: 'Web Design',
-    description:
-      'I design compelling, visually attractive websites using HTML5, CSS3, Bootstrap, and Figma — from wireframes and high-fidelity prototypes to production, focused on clean, conversion-driven design.',
+    description: 'I turn wireframes and Figma designs into clean, responsive websites.',
     icon: 'monitor',
   },
   {
     title: 'Frontend Engineering',
     description:
-      'I build scalable React.js applications with reusable component libraries, design-system conventions, REST API integration, and compliance-critical flows — SSO, vKYC, document signing, and multi-step onboarding.',
+      'I build React.js and Next.js applications with reusable components, REST APIs, and flows such as SSO, video KYC and onboarding.',
     icon: 'pen-ruler',
   },
   {
-    title: 'Accessibility & Compliance',
+    title: 'Accessibility',
     description:
-      'I audit and remediate web applications to WCAG 2.1 AA — implementing ARIA roles, keyboard navigation, and screen-reader support. Delivered 150+ fixes across a SEBI-regulated investor onboarding platform.',
+      'I find and fix WCAG 2.1 AA issues, including keyboard and screen-reader support. I fixed 150+ of them on a SEBI-regulated investment platform.',
     icon: 'accessibility',
   },
   {
-    title: 'Testing & QA',
+    title: 'Testing',
     description:
-      'I author end-to-end Playwright suites and Jest / React Testing Library unit & component tests across compliance-critical flows — catching regressions before release and stabilising high-risk paths across browsers.',
+      'I write unit, component and end-to-end tests with Jest, React Testing Library and Playwright.',
     icon: 'flask',
   },
 ] as const satisfies readonly Service[]

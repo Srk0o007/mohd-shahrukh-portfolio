@@ -8,7 +8,7 @@ import type { FilterValue } from '@/lib/project-layout'
 export interface FilterOption {
   value: FilterValue
   label: string
-  /** Already formatted, e.g. "Showing 3 of 11 projects". */
+  /** Already formatted, e.g. "Showing 3 of 5 projects". */
   status: string
 }
 

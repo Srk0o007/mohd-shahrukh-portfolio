@@ -43,6 +43,16 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     qualities: [75],
   },
+  /** The CV's previous file name (27 Dec 2026): links already shared keep working. */
+  async redirects() {
+    return [
+      {
+        source: '/Mohd_Shahrukh_Frontend_Engineer_6Years_Experience_Master_Resume.pdf',
+        destination: '/Mohd_Shahrukh_Frontend_Engineer_Resume.pdf',
+        permanent: true,
+      },
+    ]
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },

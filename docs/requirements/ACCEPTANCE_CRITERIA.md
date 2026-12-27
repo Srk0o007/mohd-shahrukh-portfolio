@@ -103,30 +103,29 @@ Each requirement in [FUNCTIONAL_REQUIREMENTS.md](FUNCTIONAL_REQUIREMENTS.md) and
 
 **AC-PRJ-1 · Default view** (FR-PRJ-01, FR-PRJ-06)
 - **Given** the Projects section
-- **Then** 11 cards are visible in content order, every image sits in a consistent frame, and no layout shift occurs as images load
+- **Then** 5 cards are visible in content order, every image sits in a consistent frame, and no layout shift occurs as images load
 
 **AC-PRJ-2 · Filtering** (FR-PRJ-02)
 - **When** I activate "Enterprise products"
-- **Then** exactly 3 cards are shown (Digital Asset Management, Approval Software Management, Campaign Management), the button is marked pressed, and "Showing 3 of 11 projects" is announced
+- **Then** exactly 3 cards are shown (Digital Asset Management, Approval Software Management, Campaign Management), the button is marked pressed, and "Showing 3 of 5 projects" is announced
 - **When** I activate "Websites"
-- **Then** exactly 8 cards are shown
+- **Then** exactly 2 cards are shown
 - **When** I activate "All"
-- **Then** all 11 are shown
+- **Then** all 5 are shown
 
 **AC-PRJ-3 · Links** (FR-PRJ-03, FR-PRJ-04)
 - **Then** only the TickRight and SOSUDATECH Pvt. Ltd. cards have a link (e.g. "Visit TickRight website", opens in a new tab with `rel="noopener noreferrer"`)
 - **And** the three enterprise cards show "Internal product — no public link"
-- **And** the six pending websites show neither a link nor a note
 - **And** the page contains no `href="#"` and no empty links
 
 **AC-PRJ-4 · Adding a URL later** (FR-PRJ-04, NFR-MNT-03)
-- **Given** a verified live URL for "Niles Academy"
+- **Given** a project with `linkStatus: "pending"` and a newly verified live URL
 - **When** only the content entry is changed (`linkStatus: "live"`, `url`)
 - **Then** the card shows a working link after rebuild, with no component changes
 
 **AC-PRJ-5 · Without JavaScript** (FR-PRJ-02, NFR-BRW-03)
 - **Given** JavaScript is disabled
-- **Then** all 11 projects are visible and no non-functional filter buttons are shown
+- **Then** all 5 projects are visible and no non-functional filter buttons are shown
 
 ### AC-CON: Contact
 
