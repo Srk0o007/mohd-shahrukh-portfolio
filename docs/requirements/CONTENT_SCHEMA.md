@@ -88,7 +88,7 @@ Hero calls to action: "View My Work" → `#projects` and "Contact Me" → `#cont
 | `description` | string | ✓ |
 | `icon` | IconKey | ✓ (decorative) |
 
-Instances: 4, word for word per D20 ([CONTENT_INVENTORY §7](../audit/CONTENT_INVENTORY.md#7-services--what-i-do-services-s-)). Icon keys (`desktop`, `pencil-ruler`, `universal-access`, `vial`) express intent only; the icon set is chosen in Phase 04.
+Instances: 4, with the owner's text of 2026-12-27 word for word (it replaces the live-site copy of D20). Icon keys (`desktop`, `pencil-ruler`, `universal-access`, `vial`) express intent only; the icon set is chosen in Phase 04.
 
 ## 6. `Experience[]`
 
@@ -181,15 +181,9 @@ Group labels: `enterprise` → "Enterprise products"; `website` → "Websites" (
 | 1 | `digital-asset-management` | Digital Asset Management | Marketing Resource Management (MRM) | enterprise | none | — | Internal product — no public link | — |
 | 2 | `approval-software-management` | Approval Software Management | Collaborate - Approval & Review Workflows | enterprise | none | — | Internal product — no public link | — |
 | 3 | `campaign-management` | Campaign Management | LAM - Campaign Management Software | enterprise | none | — | Internal product — no public link | `relatedExperienceId: brandsystems` ([R] names LAM at BrandSystems) |
-| 4 | `job-listing-website` | Job Listing Website | Latest Jobs, Results, & more... | website | pending | — | — | — |
-| 5 | `sosudatech` | SOSUDATECH Pvt. Ltd. | Education | website | **live** | `https://www.sosudatech.com/` | — | `date: "Nov 2020"`, `stack: [HTML5, CSS3, JavaScript, jQuery, Bootstrap 4.5, Photoshop]` ([R] Projects) |
-| 6 | `virtual-university` | Virtual University | Education | website | pending | — | — | — |
-| 7 | `quickcashtx` | QuickCashTx | Banking & Fund Transfer | website | pending | — | — | — |
-| 8 | `niles-academy` | Niles Academy | Education & Teaching | website | pending | — | — | — |
-| 9 | `swiss-cosmetics` | Swiss Cosmetics | Beauty & Fashion | website | pending | — | — | — |
-| 10 | `frontier-mining-solutions` | Frontier Mining Solutions | Mining Services | website | pending | — | — | — |
+| 4 | `sosudatech` | SOSUDATECH Pvt. Ltd. | Company website | website | **live** | `https://www.sosudatech.com/` | — | `date: "Nov 2020"`, `stack: [HTML5, CSS3, JavaScript, jQuery, Bootstrap 4.5, Photoshop]` ([R] Projects) |
 
-TickRight was added on 2026-12-27 and comes first on the page, so the cards of rows 1–10 show 02–11. The resume's portfolio project is left out because visitors are already on it (owner decision 2026-12-27).
+TickRight was added on 2026-12-27 and comes first on the page, so the cards of rows 1–4 show 02–05. The six websites without a working link were removed the same day. The resume's portfolio project is left out because visitors are already on it (owner decision 2026-12-27).
 
 **Image alt text.** This is new descriptive text, derived only from the verified titles:
 
@@ -198,13 +192,7 @@ TickRight was added on 2026-12-27 and comes first on the page, so the cards of r
 | 1 | Blurred screenshot of the Digital Asset Management platform |
 | 2 | Blurred screenshot of the Approval Software Management (Collaborate) application |
 | 3 | Blurred screenshot of the LAM campaign management software |
-| 4 | Screenshot of the SarkariJobKhoj job listing website |
-| 5 | Screenshot of the SOSUDATECH Pvt. Ltd. website |
-| 6 | Screenshot of the Virtual University website |
-| 7 | Screenshot of the QuickCashTx banking and fund transfer app |
-| 8 | Screenshot of the Niles Academy website |
-| 9 | Screenshot of the Swiss Cosmetics website |
-| 10 | Screenshot of the Frontier Mining Solutions website |
+| 4 | Screenshot of the SOSUDATECH Pvt. Ltd. website |
 
 The old dead URLs are kept in [CONTENT_INVENTORY §12](../audit/CONTENT_INVENTORY.md#12-portfolio-projects-portfolio) for reference only. They are **not** content values. New URLs arrive through Q11.
 
@@ -212,7 +200,7 @@ The old dead URLs are kept in [CONTENT_INVENTORY §12](../audit/CONTENT_INVENTOR
 
 | Field | Type | Req. | Value |
 |---|---|---|---|
-| `path` | Path | ✓ | `/Mohd_Shahrukh_Frontend_Engineer_6Years_Experience_Master_Resume.pdf` (master resume, from 2026-12-27) |
+| `path` | Path | ✓ | `/Mohd_Shahrukh_Frontend_Engineer_Resume.pdf` (master resume; the file was renamed on 2026-12-27 and its previous URL redirects permanently) |
 | `label` | string | ✓ | "Download CV" |
 | `format` | string | ✓ | "PDF" |
 | `sizeLabel` | string | ✓ | "66 KB" (the actual file size, recalculated whenever the file changes) |

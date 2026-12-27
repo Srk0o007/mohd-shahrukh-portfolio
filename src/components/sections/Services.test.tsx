@@ -17,8 +17,8 @@ describe('02 — Services (FR-SRV-01, D20)', () => {
     expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
       'Web Design',
       'Frontend Engineering',
-      'Accessibility & Compliance',
-      'Testing & QA',
+      'Accessibility',
+      'Testing',
     ])
   })
 

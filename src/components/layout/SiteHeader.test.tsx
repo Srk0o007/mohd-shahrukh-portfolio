@@ -29,10 +29,7 @@ describe('SiteHeader (FR-NAV-01, D15)', () => {
   it('offers the CV download with format and size in its accessible name', () => {
     render(<SiteHeader />)
     const cv = screen.getByRole('link', { name: 'Download CV (PDF, 66 KB, opens in new tab)' })
-    expect(cv).toHaveAttribute(
-      'href',
-      '/Mohd_Shahrukh_Frontend_Engineer_6Years_Experience_Master_Resume.pdf',
-    )
+    expect(cv).toHaveAttribute('href', '/Mohd_Shahrukh_Frontend_Engineer_Resume.pdf')
     expect(cv).toHaveAttribute('target', '_blank')
     expect(cv).toHaveAttribute('rel', 'noopener noreferrer')
     expect(cv).not.toHaveAttribute('download')

@@ -73,9 +73,6 @@ describe('03 — Experience (FR-RES-01, D1)', () => {
     const region = screen.getByRole('region', { name: 'My Experience' })
     expect(
       within(region).getByRole('link', { name: 'Download CV (PDF, 66 KB, opens in new tab)' }),
-    ).toHaveAttribute(
-      'href',
-      '/Mohd_Shahrukh_Frontend_Engineer_6Years_Experience_Master_Resume.pdf',
-    )
+    ).toHaveAttribute('href', '/Mohd_Shahrukh_Frontend_Engineer_Resume.pdf')
   })
 })

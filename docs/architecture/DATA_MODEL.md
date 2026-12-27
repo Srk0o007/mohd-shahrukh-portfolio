@@ -198,7 +198,7 @@ export interface FilterOption { value: 'all' | ProjectGroup; label: string; stat
 | I-5 | Project, experience and social IDs are unique | `content.test.ts` |
 | I-6 | All `HttpsUrl` values start with `https://` | Template literal type |
 | I-7 | `SiteMeta.title` ≤ 70, `description` ≤ 160 chars | `content.test.ts` |
-| I-8 | Exactly 11 projects; groups: 3 enterprise, 8 website (D6, D10, 2026-12-27) | `content.test.ts` (an intentional guard against accidental loss) |
+| I-8 | Exactly 5 projects; groups: 3 enterprise, 2 website (D10, 2026-12-27) | `content.test.ts` (an intentional guard against accidental loss) |
 | I-9 | No "Present" in the experience dates (D1); no Twitter link (D4) | `content.test.ts` |
 | I-10 | Section indices are `01`…`08` in page order (DS-02) | `content.test.ts` |
 | I-11 | Every image `alt` is non-empty (none are decorative in content) | `content.test.ts` |

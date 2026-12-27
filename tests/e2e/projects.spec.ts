@@ -9,9 +9,9 @@ const ENTERPRISE = [
   'Campaign Management',
 ]
 const FILTERS = [
-  { name: 'All', count: 11 },
+  { name: 'All', count: 5 },
   { name: 'Enterprise products', count: 3 },
-  { name: 'Websites', count: 8 },
+  { name: 'Websites', count: 2 },
 ] as const
 
 const section = (page: Page) => page.locator('section#projects')
@@ -51,7 +51,7 @@ test.describe('project filter (FR-PRJ-02, AC-PRJ-2)', () => {
         await expect(chip(page, f.name)).toHaveAttribute('aria-pressed', 'true')
         await expect(chip(page, f.name)).toBeFocused()
         await expect(visibleCards(page)).toHaveCount(f.count)
-        await expect(status).toHaveText(`Showing ${f.count} of 11 projects`)
+        await expect(status).toHaveText(`Showing ${f.count} of 5 projects`)
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         )
@@ -78,7 +78,9 @@ test.describe('uniform grid (Phase 11.5) in every filter state', () => {
       expect(Boolean(wide)).toBe(name !== 'Enterprise products')
       if (wide) expect(wide.width).toBeGreaterThan((all[0]?.width ?? 0) * 2)
       expect(new Set(all.map((b) => b.width)).size).toBe(1)
-      expect(new Set(all.map((b) => b.x)).size).toBe(2)
+      // Besides TickRight, "Websites" has a single card (SOSUDATECH), so it fills one column.
+      expect(all).toHaveLength({ All: 4, 'Enterprise products': 3, Websites: 1 }[name] ?? 0)
+      expect(new Set(all.map((b) => b.x)).size).toBe(name === 'Websites' ? 1 : 2)
       for (let i = 0; i + 1 < all.length; i += 2) expect(all[i + 1]?.y).toBe(all[i]?.y)
     }
   })
@@ -119,7 +121,7 @@ test.describe('project cards (FR-PRJ-03–07)', () => {
   test('hovering a card slowly zooms its image (Phase 11.5)', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto('/')
-    const card = section(page).getByRole('article', { name: 'Virtual University' })
+    const card = section(page).getByRole('article', { name: 'Digital Asset Management' })
     await card.hover()
     await expect
       .poll(() => card.locator('img').evaluate((img) => getComputedStyle(img).scale))
@@ -225,9 +227,9 @@ test.describe('without JavaScript (NFR-BRW-03)', () => {
     await expect(testimonials.getByRole('button')).toHaveCount(0)
   })
 
-  test('all eleven projects are visible and the filter is hidden', async ({ page }) => {
+  test('all five projects are visible and the filter is hidden', async ({ page }) => {
     await page.goto('/')
-    await expect(visibleCards(page)).toHaveCount(11)
+    await expect(visibleCards(page)).toHaveCount(5)
     await expect(section(page).getByRole('button')).toHaveCount(0)
   })
 })

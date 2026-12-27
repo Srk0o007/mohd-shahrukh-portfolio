@@ -4,7 +4,7 @@ import { expect, test, type Page } from '../fixtures'
 /** Phase 07 — core portfolio: shell, navigation, sections, CV, no-JS, layout. */
 
 const CV_NAME = 'Download CV (PDF, 66 KB, opens in new tab)'
-const CV_PATH = '/Mohd_Shahrukh_Frontend_Engineer_6Years_Experience_Master_Resume.pdf'
+const CV_PATH = '/Mohd_Shahrukh_Frontend_Engineer_Resume.pdf'
 
 /*
  * Phase 07 allowed #projects, #testimonials (Phase 08) and #contact (Phase 09) to be missing

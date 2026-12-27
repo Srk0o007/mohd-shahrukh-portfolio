@@ -2,7 +2,7 @@ import { expect, test, WEBKIT_TAB_SKIPS_LINKS, type ConsoleMessage } from '../fi
 
 /** Phase 06 foundation checks: rendering, dark-only theme, fonts, metadata, headers, no-JS. */
 
-const CV_PATH = '/Mohd_Shahrukh_Frontend_Engineer_6Years_Experience_Master_Resume.pdf'
+const CV_PATH = '/Mohd_Shahrukh_Frontend_Engineer_Resume.pdf'
 
 test.describe('home page', () => {
   test('renders statically with the pre-paint flags and no console errors', async ({ page }) => {
@@ -77,6 +77,17 @@ test('CV is served as the 27 Dec 2026 master resume PDF (FR-RES-06, D7)', async 
   expect(response.status()).toBe(200)
   expect(response.headers()['content-type']).toContain('application/pdf')
   expect((await response.body()).byteLength).toBe(67699)
+})
+
+test('the previous CV URL redirects permanently to the current one', async ({ request }) => {
+  const previous = '/Mohd_Shahrukh_Frontend_Engineer_6Years_Experience_Master_Resume.pdf'
+  const redirect = await request.get(previous, { maxRedirects: 0 })
+  expect(redirect.status()).toBe(308)
+  expect(redirect.headers()['location']).toBe(CV_PATH)
+  const followed = await request.get(previous)
+  expect(followed.status()).toBe(200)
+  expect(followed.headers()['content-type']).toContain('application/pdf')
+  expect((await followed.body()).byteLength).toBe(67699)
 })
 
 test('unknown URLs return a branded, noindex 404 (FR-ERR-01, NFR-SEO-09)', async ({ page }) => {

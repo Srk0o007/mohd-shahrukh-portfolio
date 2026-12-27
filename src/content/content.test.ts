@@ -74,7 +74,7 @@ describe('I-2 / I-3 project link status', () => {
       'approval-software-management',
       'campaign-management',
     ])
-    expect(byStatus('pending')).toHaveLength(6)
+    expect(byStatus('pending')).toEqual([])
   })
 })
 
@@ -125,20 +125,14 @@ describe('I-7 metadata lengths', () => {
   })
 })
 
-describe('I-8 exactly eleven projects (D6, D10, D16, owner request 2026-12-27)', () => {
-  it('has TickRight, then all ten live-site projects in order, with approved groups', () => {
+describe('I-8 exactly five projects (D10, D16, owner request 2026-12-27)', () => {
+  it('has TickRight, then the four kept live-site projects in order, with approved groups', () => {
     expect(projects.map((p) => [p.id, p.group])).toEqual([
       ['tickright', 'website'],
       ['digital-asset-management', 'enterprise'],
       ['approval-software-management', 'enterprise'],
       ['campaign-management', 'enterprise'],
-      ['job-listing-website', 'website'],
       ['sosudatech', 'website'],
-      ['virtual-university', 'website'],
-      ['quickcashtx', 'website'],
-      ['niles-academy', 'website'],
-      ['swiss-cosmetics', 'website'],
-      ['frontier-mining-solutions', 'website'],
     ])
   })
 
